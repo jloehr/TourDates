@@ -20,7 +20,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<span class="tourdates__expander-less"><?php echo esc_html( TourDates_Settings::value( 'past_hide_label' ) ); ?></span>
 		</summary>
 		<div class="tourdates tourdates--list tourdates__expander-list">
-			<?php include TOURDATES_DIR . 'templates/gig-list-items.php'; ?>
+			<?php
+			// Past gigs never show a ticket button.
+			$td_hide_tickets = true;
+			include TOURDATES_DIR . 'templates/gig-list-items.php';
+			?>
 		</div>
 	</details>
 </div>
