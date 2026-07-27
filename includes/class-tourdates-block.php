@@ -52,6 +52,7 @@ class TourDates_Block {
 		$expand    = ! isset( $attributes['expand'] ) || (bool) $attributes['expand'];
 		$show_all  = ! empty( $attributes['showAll'] );
 		$show_past = ! empty( $attributes['showPast'] );
+		$show_label = ! isset( $attributes['showNextGigLabel'] ) || (bool) $attributes['showNextGigLabel'];
 
 		$html = tourdates()->shortcode()->render(
 			array(
@@ -59,6 +60,7 @@ class TourDates_Block {
 				'count'  => $show_all ? 'all' : $count,
 				'expand' => $expand ? 'yes' : 'no',
 				'past'   => $show_past ? 'yes' : 'no',
+				'label'  => $show_label ? 'yes' : 'no',
 			)
 		);
 

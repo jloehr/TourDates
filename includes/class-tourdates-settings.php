@@ -48,7 +48,6 @@ class TourDates_Settings {
 			'past_months'         => 12,
 			'empty_message'       => __( 'No upcoming gigs right now. Check back soon!', 'tourdates' ),
 			'accent_color'        => '#e63946',
-			'show_next_gig_label' => true,
 			'next_gig_label'      => __( 'Next Gig', 'tourdates' ),
 			'tickets_label'       => __( 'Get Tickets', 'tourdates' ),
 			'tickets_label_list'  => __( 'Tickets', 'tourdates' ),
@@ -167,7 +166,7 @@ class TourDates_Settings {
 		);
 
 		add_settings_field(
-			'show_next_gig_label',
+			'next_gig_label',
 			__( '“Next Gig” label', 'tourdates' ),
 			array( $this, 'field_next_gig_label' ),
 			'tourdates-settings',
@@ -267,8 +266,6 @@ class TourDates_Settings {
 
 		$color = isset( $input['accent_color'] ) ? sanitize_hex_color( $input['accent_color'] ) : '';
 		$output['accent_color'] = $color ? $color : $defaults['accent_color'];
-
-		$output['show_next_gig_label'] = ! empty( $input['show_next_gig_label'] );
 
 		$output['next_gig_label'] = isset( $input['next_gig_label'] ) && '' !== trim( $input['next_gig_label'] )
 			? sanitize_text_field( $input['next_gig_label'] )
@@ -411,20 +408,13 @@ class TourDates_Settings {
 	}
 
 	/**
-	 * Field: "Next Gig" label toggle + text.
+	 * Field: "Next Gig" label text.
 	 */
 	public function field_next_gig_label() {
-		$show = (bool) self::value( 'show_next_gig_label' );
 		$text = self::value( 'next_gig_label' );
 		?>
-		<label>
-			<input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[show_next_gig_label]" value="1" <?php checked( $show ); ?> />
-			<?php esc_html_e( 'Show the label above the next gig', 'tourdates' ); ?>
-		</label>
-		<p>
-			<input type="text" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[next_gig_label]" value="<?php echo esc_attr( $text ); ?>" />
-		</p>
-		<p class="description"><?php esc_html_e( 'Small label displayed above the featured next gig (e.g. "Next Gig").', 'tourdates' ); ?></p>
+		<input type="text" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[next_gig_label]" value="<?php echo esc_attr( $text ); ?>" />
+		<p class="description"><?php esc_html_e( 'Small label displayed above the featured next gig (e.g. "Next Gig"). Toggle its visibility in the block settings.', 'tourdates' ); ?></p>
 		<?php
 	}
 

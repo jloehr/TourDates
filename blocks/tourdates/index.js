@@ -72,6 +72,17 @@
 			if ( 'next' === attributes.mode ) {
 				controls.push(
 					el( ToggleControl, {
+						key: 'showNextGigLabel',
+						label: __( 'Show “Next Gig” label', 'tourdates' ),
+						checked: !! attributes.showNextGigLabel,
+						onChange: function ( value ) {
+							setAttributes( { showNextGigLabel: value } );
+						},
+					} )
+				);
+
+				controls.push(
+					el( ToggleControl, {
 						key: 'expand',
 						label: __( 'Allow expanding into upcoming list', 'tourdates' ),
 						checked: !! attributes.expand,

@@ -36,6 +36,7 @@ class TourDates_Shortcode {
 			'count'  => TourDates_Settings::value( 'list_count' ),
 			'expand' => 'yes',
 			'past'   => 'no',
+			'label'  => 'yes',
 		);
 
 		$atts = shortcode_atts( $defaults, $atts, 'tourdates' );
@@ -46,6 +47,7 @@ class TourDates_Shortcode {
 				'count'  => $atts['count'],
 				'expand' => $atts['expand'],
 				'past'   => $atts['past'],
+				'label'  => $atts['label'],
 			)
 		);
 	}
@@ -71,6 +73,8 @@ class TourDates_Shortcode {
 
 		$expand    = isset( $args['expand'] ) ? filter_var( $args['expand'], FILTER_VALIDATE_BOOLEAN ) : true;
 		$show_past = isset( $args['past'] ) ? filter_var( $args['past'], FILTER_VALIDATE_BOOLEAN ) : false;
+
+		$show_next_gig_label = isset( $args['label'] ) ? filter_var( $args['label'], FILTER_VALIDATE_BOOLEAN ) : true;
 
 		// Ensure frontend styles are present when the component renders.
 		if ( ! is_admin() ) {

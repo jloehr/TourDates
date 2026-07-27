@@ -18,6 +18,9 @@ $td_time     = get_post_meta( $td_id, TourDates_Query::META_TIME, true );
 $td_location = get_post_meta( $td_id, TourDates_Query::META_LOCATION, true );
 $td_ticket   = get_post_meta( $td_id, TourDates_Query::META_TICKET, true );
 $td_desc     = get_the_content( null, false, $gig );
+
+// Visibility of the "Next Gig" label is controlled by the caller (block/shortcode); default on.
+$show_next_gig_label = isset( $show_next_gig_label ) ? (bool) $show_next_gig_label : true;
 ?>
 <div class="tourdates tourdates--next">
 	<article class="tourdates__gig tourdates__gig--featured">
@@ -29,7 +32,7 @@ $td_desc     = get_the_content( null, false, $gig );
 			<?php endif; ?>
 		</div>
 		<div class="tourdates__body">
-			<?php if ( TourDates_Settings::value( 'show_next_gig_label' ) ) : ?>
+			<?php if ( $show_next_gig_label ) : ?>
 				<span class="tourdates__label"><?php echo esc_html( TourDates_Settings::value( 'next_gig_label' ) ); ?></span>
 			<?php endif; ?>
 			<h3 class="tourdates__title"><?php echo esc_html( get_the_title( $gig ) ); ?></h3>

@@ -26,6 +26,10 @@
 			"type": "boolean",
 			"default": true
 		},
+		"showNextGigLabel": {
+			"type": "boolean",
+			"default": true
+		},
 		"showAll": {
 			"type": "boolean",
 			"default": false
