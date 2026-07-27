@@ -35,6 +35,7 @@ class TourDates_Shortcode {
 			'mode'   => TourDates_Settings::value( 'default_mode' ),
 			'count'  => TourDates_Settings::value( 'list_count' ),
 			'expand' => 'yes',
+			'past'   => 'no',
 		);
 
 		$atts = shortcode_atts( $defaults, $atts, 'tourdates' );
@@ -44,6 +45,7 @@ class TourDates_Shortcode {
 				'mode'   => $atts['mode'],
 				'count'  => $atts['count'],
 				'expand' => $atts['expand'],
+				'past'   => $atts['past'],
 			)
 		);
 	}
@@ -60,11 +62,15 @@ class TourDates_Shortcode {
 	 * @return string HTML markup.
 	 */
 	public function render( $args = array() ) {
-		$mode  = isset( $args['mode'] ) && 'list' === $args['mode'] ? 'list' : 'next';
-		$count = isset( $args['count'] ) ? absint( $args['count'] ) : (int) TourDates_Settings::value( 'list_count' );
-		$count = max( 1, min( 50, $count ) );
+		$mode = isset( $args['mode'] ) && 'list' === $args['mode'] ? 'list' : 'next';
 
-		$expand = isset( $args['expand'] ) ? filter_var( $args['expand'], FILTER_VALIDATE_BOOLEAN ) : true;
+		// Resolve the gig count. "all" or 0 means show every upcoming gig.
+		$count_raw = isset( $args['count'] ) ? $args['count'] : TourDates_Settings::value( 'list_count' );
+		$show_all  = ( is_string( $count_raw ) && 'all' === strtolower( trim( $count_raw ) ) ) || 0 === (int) $count_raw;
+		$count     = $show_all ? -1 : max( 1, min( 50, absint( $count_raw ) ) );
+
+		$expand    = isset( $args['expand'] ) ? filter_var( $args['expand'], FILTER_VALIDATE_BOOLEAN ) : true;
+		$show_past = isset( $args['past'] ) ? filter_var( $args['past'], FILTER_VALIDATE_BOOLEAN ) : false;
 
 		// Ensure frontend styles are present when the component renders.
 		if ( ! is_admin() ) {
@@ -87,9 +93,21 @@ class TourDates_Shortcode {
 			if ( empty( $upcoming ) ) {
 				$this->render_empty( $empty_message );
 			} else {
-				$gig  = $upcoming[0];
-				$rest = ( $expand && count( $upcoming ) > 1 ) ? array_slice( $upcoming, 1, $count ) : array();
+				$gig = $upcoming[0];
+				if ( $expand && count( $upcoming ) > 1 ) {
+					$rest = ( -1 === $count ) ? array_slice( $upcoming, 1 ) : array_slice( $upcoming, 1, $count );
+				} else {
+					$rest = array();
+				}
 				include TOURDATES_DIR . 'templates/gig-single.php';
+			}
+		}
+
+		// Optional past-gigs expander (applies to both modes).
+		if ( $show_past ) {
+			$gigs = TourDates_Query::get_past();
+			if ( ! empty( $gigs ) ) {
+				include TOURDATES_DIR . 'templates/gig-past-expander.php';
 			}
 		}
 

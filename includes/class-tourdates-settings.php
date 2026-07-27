@@ -53,6 +53,8 @@ class TourDates_Settings {
 			'tickets_label_list'  => __( 'Tickets', 'tourdates' ),
 			'expander_show_label' => __( 'Show all upcoming dates', 'tourdates' ),
 			'expander_hide_label' => __( 'Hide upcoming dates', 'tourdates' ),
+			'past_show_label'     => __( 'Show past gigs', 'tourdates' ),
+			'past_hide_label'     => __( 'Hide past gigs', 'tourdates' ),
 		);
 	}
 
@@ -202,6 +204,22 @@ class TourDates_Settings {
 			'tourdates-settings',
 			'tourdates_labels'
 		);
+
+		add_settings_field(
+			'past_show_label',
+			__( 'Past “show” label', 'tourdates' ),
+			array( $this, 'field_past_show_label' ),
+			'tourdates-settings',
+			'tourdates_labels'
+		);
+
+		add_settings_field(
+			'past_hide_label',
+			__( 'Past “hide” label', 'tourdates' ),
+			array( $this, 'field_past_hide_label' ),
+			'tourdates-settings',
+			'tourdates_labels'
+		);
 	}
 
 	/**
@@ -260,6 +278,14 @@ class TourDates_Settings {
 			? sanitize_text_field( $input['expander_hide_label'] )
 			: $defaults['expander_hide_label'];
 
+		$output['past_show_label'] = isset( $input['past_show_label'] ) && '' !== trim( $input['past_show_label'] )
+			? sanitize_text_field( $input['past_show_label'] )
+			: $defaults['past_show_label'];
+
+		$output['past_hide_label'] = isset( $input['past_hide_label'] ) && '' !== trim( $input['past_hide_label'] )
+			? sanitize_text_field( $input['past_hide_label'] )
+			: $defaults['past_hide_label'];
+
 		return $output;
 	}
 
@@ -279,7 +305,9 @@ class TourDates_Settings {
 				<p><?php esc_html_e( 'Use the shortcode below in any post, page, or widget:', 'tourdates' ); ?></p>
 				<p>
 					<code>[tourdates]</code> &mdash; <?php esc_html_e( 'shows the next gig.', 'tourdates' ); ?><br />
-					<code>[tourdates mode="list" count="5"]</code> &mdash; <?php esc_html_e( 'shows a list of upcoming gigs.', 'tourdates' ); ?>
+					<code>[tourdates mode="list" count="5"]</code> &mdash; <?php esc_html_e( 'shows a list of upcoming gigs.', 'tourdates' ); ?><br />
+					<code>[tourdates mode="list" count="all"]</code> &mdash; <?php esc_html_e( 'shows all upcoming gigs.', 'tourdates' ); ?><br />
+					<code>[tourdates past="yes"]</code> &mdash; <?php esc_html_e( 'adds an expander with past gigs.', 'tourdates' ); ?>
 				</p>
 				<p><?php esc_html_e( 'Or add the "Tour Dates" block in the block editor.', 'tourdates' ); ?></p>
 			</div>
@@ -418,6 +446,28 @@ class TourDates_Settings {
 		?>
 		<input type="text" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[expander_hide_label]" value="<?php echo esc_attr( $value ); ?>" />
 		<p class="description"><?php esc_html_e( 'Text shown on the toggle when the upcoming list is expanded.', 'tourdates' ); ?></p>
+		<?php
+	}
+
+	/**
+	 * Field: past expander "show" label.
+	 */
+	public function field_past_show_label() {
+		$value = self::value( 'past_show_label' );
+		?>
+		<input type="text" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[past_show_label]" value="<?php echo esc_attr( $value ); ?>" />
+		<p class="description"><?php esc_html_e( 'Text on the toggle that reveals past gigs (e.g. "Show past gigs").', 'tourdates' ); ?></p>
+		<?php
+	}
+
+	/**
+	 * Field: past expander "hide" label.
+	 */
+	public function field_past_hide_label() {
+		$value = self::value( 'past_hide_label' );
+		?>
+		<input type="text" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[past_hide_label]" value="<?php echo esc_attr( $value ); ?>" />
+		<p class="description"><?php esc_html_e( 'Text shown on the toggle when the past gigs list is expanded.', 'tourdates' ); ?></p>
 		<?php
 	}
 }

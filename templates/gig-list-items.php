@@ -13,6 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** @var WP_Post[] $gigs */
+$td_current_year = null;
 ?>
 <ul class="tourdates__items">
 	<?php foreach ( $gigs as $gig ) : ?>
@@ -22,6 +23,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 		$td_time     = get_post_meta( $td_id, TourDates_Query::META_TIME, true );
 		$td_location = get_post_meta( $td_id, TourDates_Query::META_LOCATION, true );
 		$td_ticket   = get_post_meta( $td_id, TourDates_Query::META_TICKET, true );
+
+		$td_year = $td_date ? date_i18n( 'Y', strtotime( $td_date ) ) : '';
+		if ( $td_year && $td_year !== $td_current_year ) {
+			$td_current_year = $td_year;
+			echo '<li class="tourdates__year-header" role="presentation">' . esc_html( $td_year ) . '</li>';
+		}
 		?>
 		<li class="tourdates__item">
 			<article class="tourdates__gig">

@@ -188,6 +188,22 @@
 	margin: 0;
 }
 
+/* Year headers in the list */
+.tourdates__year-header {
+	list-style: none;
+	margin: 0.75rem 0 0.15rem;
+	padding-bottom: 0.2rem;
+	font-size: 0.95rem;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	color: var(--td-muted);
+	border-bottom: 1px solid var(--td-border);
+}
+
+.tourdates__items > .tourdates__year-header:first-child {
+	margin-top: 0;
+}
+
 .tourdates--list .tourdates__gig {
 	align-items: center;
 }
@@ -266,6 +282,15 @@
 
 .tourdates__expander-list {
 	margin-top: 0.75rem;
+}
+
+/* Past gigs expander */
+.tourdates--past {
+	margin-top: 1rem;
+}
+
+.tourdates__expander--past .tourdates__expander-summary {
+	color: var(--td-muted);
 }
 
 /* Small screens */

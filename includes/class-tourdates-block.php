@@ -49,13 +49,16 @@ class TourDates_Block {
 		$mode  = isset( $attributes['mode'] ) && 'list' === $attributes['mode'] ? 'list' : 'next';
 		$count = isset( $attributes['count'] ) ? absint( $attributes['count'] ) : (int) TourDates_Settings::value( 'list_count' );
 
-		$expand = ! isset( $attributes['expand'] ) || (bool) $attributes['expand'];
+		$expand    = ! isset( $attributes['expand'] ) || (bool) $attributes['expand'];
+		$show_all  = ! empty( $attributes['showAll'] );
+		$show_past = ! empty( $attributes['showPast'] );
 
 		$html = tourdates()->shortcode()->render(
 			array(
 				'mode'   => $mode,
-				'count'  => $count,
+				'count'  => $show_all ? 'all' : $count,
 				'expand' => $expand ? 'yes' : 'no',
+				'past'   => $show_past ? 'yes' : 'no',
 			)
 		);
 

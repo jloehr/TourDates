@@ -25,6 +25,14 @@
 		"expand": {
 			"type": "boolean",
 			"default": true
+		},
+		"showAll": {
+			"type": "boolean",
+			"default": false
+		},
+		"showPast": {
+			"type": "boolean",
+			"default": false
 		}
 	},
 	"editorScript": "file:./index.js",

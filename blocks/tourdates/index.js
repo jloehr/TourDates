@@ -43,17 +43,30 @@
 
 			if ( 'list' === attributes.mode ) {
 				controls.push(
-					el( RangeControl, {
-						key: 'count',
-						label: __( 'Number of gigs', 'tourdates' ),
-						value: attributes.count,
-						min: 1,
-						max: 50,
+					el( ToggleControl, {
+						key: 'showAll',
+						label: __( 'Show all upcoming gigs', 'tourdates' ),
+						checked: !! attributes.showAll,
 						onChange: function ( value ) {
-							setAttributes( { count: value } );
+							setAttributes( { showAll: value } );
 						},
 					} )
 				);
+
+				if ( ! attributes.showAll ) {
+					controls.push(
+						el( RangeControl, {
+							key: 'count',
+							label: __( 'Number of gigs', 'tourdates' ),
+							value: attributes.count,
+							min: 1,
+							max: 50,
+							onChange: function ( value ) {
+								setAttributes( { count: value } );
+							},
+						} )
+					);
+				}
 			}
 
 			if ( 'next' === attributes.mode ) {
@@ -70,19 +83,43 @@
 
 				if ( attributes.expand ) {
 					controls.push(
-						el( RangeControl, {
-							key: 'count',
-							label: __( 'Max gigs in expander', 'tourdates' ),
-							value: attributes.count,
-							min: 1,
-							max: 50,
+						el( ToggleControl, {
+							key: 'expandShowAll',
+							label: __( 'Show all upcoming gigs in expander', 'tourdates' ),
+							checked: !! attributes.showAll,
 							onChange: function ( value ) {
-								setAttributes( { count: value } );
+								setAttributes( { showAll: value } );
 							},
 						} )
 					);
+
+					if ( ! attributes.showAll ) {
+						controls.push(
+							el( RangeControl, {
+								key: 'count',
+								label: __( 'Max gigs in expander', 'tourdates' ),
+								value: attributes.count,
+								min: 1,
+								max: 50,
+								onChange: function ( value ) {
+									setAttributes( { count: value } );
+								},
+							} )
+						);
+					}
 				}
 			}
+
+			controls.push(
+				el( ToggleControl, {
+					key: 'showPast',
+					label: __( 'Show past gigs expander', 'tourdates' ),
+					checked: !! attributes.showPast,
+					onChange: function ( value ) {
+						setAttributes( { showPast: value } );
+					},
+				} )
+			);
 
 			return el(
 				'div',
