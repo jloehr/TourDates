@@ -21,6 +21,10 @@
 		"count": {
 			"type": "number",
 			"default": 5
+		},
+		"expand": {
+			"type": "boolean",
+			"default": true
 		}
 	},
 	"editorScript": "file:./index.js",

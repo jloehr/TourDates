@@ -32,16 +32,18 @@ class TourDates_Shortcode {
 	 */
 	public function render_shortcode( $atts ) {
 		$defaults = array(
-			'mode'  => TourDates_Settings::value( 'default_mode' ),
-			'count' => TourDates_Settings::value( 'list_count' ),
+			'mode'   => TourDates_Settings::value( 'default_mode' ),
+			'count'  => TourDates_Settings::value( 'list_count' ),
+			'expand' => 'yes',
 		);
 
 		$atts = shortcode_atts( $defaults, $atts, 'tourdates' );
 
 		return $this->render(
 			array(
-				'mode'  => $atts['mode'],
-				'count' => $atts['count'],
+				'mode'   => $atts['mode'],
+				'count'  => $atts['count'],
+				'expand' => $atts['expand'],
 			)
 		);
 	}
@@ -62,6 +64,8 @@ class TourDates_Shortcode {
 		$count = isset( $args['count'] ) ? absint( $args['count'] ) : (int) TourDates_Settings::value( 'list_count' );
 		$count = max( 1, min( 50, $count ) );
 
+		$expand = isset( $args['expand'] ) ? filter_var( $args['expand'], FILTER_VALIDATE_BOOLEAN ) : true;
+
 		// Ensure frontend styles are present when the component renders.
 		if ( ! is_admin() ) {
 			wp_enqueue_style( 'tourdates' );
@@ -79,10 +83,12 @@ class TourDates_Shortcode {
 				include TOURDATES_DIR . 'templates/gig-list.php';
 			}
 		} else {
-			$gig = TourDates_Query::get_next();
-			if ( ! $gig ) {
+			$upcoming = TourDates_Query::get_upcoming();
+			if ( empty( $upcoming ) ) {
 				$this->render_empty( $empty_message );
 			} else {
+				$gig  = $upcoming[0];
+				$rest = ( $expand && count( $upcoming ) > 1 ) ? array_slice( $upcoming, 1, $count ) : array();
 				include TOURDATES_DIR . 'templates/gig-single.php';
 			}
 		}

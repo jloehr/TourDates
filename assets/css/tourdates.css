@@ -206,6 +206,63 @@
 	align-items: center;
 }
 
+/* Expander (next gig -> upcoming list) */
+.tourdates__expander {
+	margin-top: 0.75rem;
+}
+
+.tourdates__expander-summary {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	cursor: pointer;
+	list-style: none;
+	padding: 0.5rem 0.9rem;
+	font-weight: 600;
+	color: var(--td-accent);
+	border: 1px solid var(--td-border);
+	border-radius: 999px;
+	user-select: none;
+	transition: background 0.15s ease;
+}
+
+.tourdates__expander-summary:hover,
+.tourdates__expander-summary:focus {
+	background: var(--td-surface);
+}
+
+/* Hide the default disclosure triangle, use our own caret */
+.tourdates__expander-summary::-webkit-details-marker {
+	display: none;
+}
+
+.tourdates__expander-summary::after {
+	content: "\25BE"; /* down caret */
+	font-size: 0.8em;
+	transition: transform 0.2s ease;
+}
+
+.tourdates__expander[open] .tourdates__expander-summary::after {
+	transform: rotate( 180deg );
+}
+
+/* Toggle the summary label based on open state */
+.tourdates__expander-less {
+	display: none;
+}
+
+.tourdates__expander[open] .tourdates__expander-more {
+	display: none;
+}
+
+.tourdates__expander[open] .tourdates__expander-less {
+	display: inline;
+}
+
+.tourdates__expander-list {
+	margin-top: 0.75rem;
+}
+
 /* Small screens */
 @media ( max-width: 480px ) {
 	.tourdates__gig {

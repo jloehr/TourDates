@@ -52,4 +52,23 @@ $td_desc     = get_the_content( null, false, $gig );
 			<?php endif; ?>
 		</div>
 	</article>
+
+	<?php
+	/** @var WP_Post[] $rest Remaining upcoming gigs for the expander (may be empty). */
+	$rest = isset( $rest ) ? $rest : array();
+	?>
+	<?php if ( ! empty( $rest ) ) : ?>
+		<details class="tourdates__expander">
+			<summary class="tourdates__expander-summary">
+				<span class="tourdates__expander-more"><?php esc_html_e( 'Show all upcoming dates', 'tourdates' ); ?></span>
+				<span class="tourdates__expander-less"><?php esc_html_e( 'Hide upcoming dates', 'tourdates' ); ?></span>
+			</summary>
+			<div class="tourdates tourdates--list tourdates__expander-list">
+				<?php
+				$gigs = $rest;
+				include TOURDATES_DIR . 'templates/gig-list-items.php';
+				?>
+			</div>
+		</details>
+	<?php endif; ?>
 </div>

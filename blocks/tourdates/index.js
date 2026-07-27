@@ -14,6 +14,7 @@
 	var PanelBody = wp.components.PanelBody;
 	var SelectControl = wp.components.SelectControl;
 	var RangeControl = wp.components.RangeControl;
+	var ToggleControl = wp.components.ToggleControl;
 	var ServerSideRender = wp.serverSideRender;
 	var useBlockProps = wp.blockEditor.useBlockProps;
 
@@ -53,6 +54,34 @@
 						},
 					} )
 				);
+			}
+
+			if ( 'next' === attributes.mode ) {
+				controls.push(
+					el( ToggleControl, {
+						key: 'expand',
+						label: __( 'Allow expanding into upcoming list', 'tourdates' ),
+						checked: !! attributes.expand,
+						onChange: function ( value ) {
+							setAttributes( { expand: value } );
+						},
+					} )
+				);
+
+				if ( attributes.expand ) {
+					controls.push(
+						el( RangeControl, {
+							key: 'count',
+							label: __( 'Max gigs in expander', 'tourdates' ),
+							value: attributes.count,
+							min: 1,
+							max: 50,
+							onChange: function ( value ) {
+								setAttributes( { count: value } );
+							},
+						} )
+					);
+				}
 			}
 
 			return el(

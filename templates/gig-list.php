@@ -14,46 +14,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 /** @var WP_Post[] $gigs */
 ?>
 <div class="tourdates tourdates--list">
-	<ul class="tourdates__items">
-		<?php foreach ( $gigs as $gig ) : ?>
-			<?php
-			$td_id       = $gig->ID;
-			$td_date     = get_post_meta( $td_id, TourDates_Query::META_DATE, true );
-			$td_time     = get_post_meta( $td_id, TourDates_Query::META_TIME, true );
-			$td_location = get_post_meta( $td_id, TourDates_Query::META_LOCATION, true );
-			$td_ticket   = get_post_meta( $td_id, TourDates_Query::META_TICKET, true );
-			?>
-			<li class="tourdates__item">
-				<article class="tourdates__gig">
-					<div class="tourdates__date-badge">
-						<?php if ( $td_date ) : ?>
-							<span class="tourdates__day"><?php echo esc_html( date_i18n( 'd', strtotime( $td_date ) ) ); ?></span>
-							<span class="tourdates__month"><?php echo esc_html( date_i18n( 'M', strtotime( $td_date ) ) ); ?></span>
-						<?php endif; ?>
-					</div>
-					<div class="tourdates__body">
-						<h3 class="tourdates__title"><?php echo esc_html( get_the_title( $gig ) ); ?></h3>
-						<p class="tourdates__meta">
-							<?php if ( $td_date ) : ?>
-								<span class="tourdates__meta-item tourdates__meta-date"><?php echo esc_html( TourDates_Shortcode::format_date( $td_date ) ); ?></span>
-							<?php endif; ?>
-							<?php if ( $td_time ) : ?>
-								<span class="tourdates__meta-item tourdates__meta-time"><?php echo esc_html( TourDates_Shortcode::format_time( $td_time ) ); ?></span>
-							<?php endif; ?>
-							<?php if ( $td_location ) : ?>
-								<span class="tourdates__meta-item tourdates__meta-location"><?php echo esc_html( $td_location ); ?></span>
-							<?php endif; ?>
-						</p>
-					</div>
-					<?php if ( $td_ticket ) : ?>
-						<div class="tourdates__action">
-							<a class="tourdates__button tourdates__button--small" href="<?php echo esc_url( $td_ticket ); ?>" target="_blank" rel="noopener noreferrer">
-								<?php esc_html_e( 'Tickets', 'tourdates' ); ?>
-							</a>
-						</div>
-					<?php endif; ?>
-				</article>
-			</li>
-		<?php endforeach; ?>
-	</ul>
+	<?php include TOURDATES_DIR . 'templates/gig-list-items.php'; ?>
 </div>
