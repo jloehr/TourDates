@@ -1,0 +1,126 @@
+/**
+ * TourDates admin styles.
+ */
+
+/* Form field markers */
+.td-required {
+	color: #d63638;
+}
+
+.td-optional {
+	color: #787c82;
+	font-weight: 400;
+	font-size: 0.9em;
+}
+
+/* Two-column management layout */
+.tourdates-admin__layout {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+	margin-top: 16px;
+	align-items: flex-start;
+}
+
+.tourdates-admin__form-col {
+	flex: 1 1 320px;
+	max-width: 420px;
+	position: sticky;
+	top: 46px;
+}
+
+.tourdates-admin__list-col {
+	flex: 2 1 480px;
+	min-width: 0;
+}
+
+/* Cards */
+.tourdates-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 6px;
+	padding: 16px 20px 20px;
+	margin-bottom: 24px;
+	box-shadow: 0 1px 1px rgba( 0, 0, 0, 0.04 );
+}
+
+.tourdates-card h2 {
+	margin-top: 0.25em;
+}
+
+.tourdates-count {
+	color: #787c82;
+	font-weight: 400;
+	font-size: 0.85em;
+}
+
+/* Form */
+.tourdates-form__field {
+	margin: 0 0 14px;
+}
+
+.tourdates-form__field label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.tourdates-form__field input[type="date"],
+.tourdates-form__field input[type="time"] {
+	padding: 3px 6px;
+}
+
+.tourdates-form__row {
+	display: flex;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+
+.tourdates-form__row .tourdates-form__field {
+	flex: 1 1 120px;
+}
+
+.tourdates-form__actions {
+	margin-bottom: 0;
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+/* List table */
+.tourdates-table {
+	margin-top: 8px;
+}
+
+.tourdates-table__actions {
+	white-space: nowrap;
+	text-align: right;
+}
+
+.tourdates-time {
+	color: #787c82;
+	font-size: 0.9em;
+}
+
+.tourdates-empty {
+	color: #787c82;
+	font-style: italic;
+	margin: 8px 0 0;
+}
+
+.tourdates-delete {
+	color: #b32d2e;
+}
+
+.tourdates-delete:hover {
+	color: #fff;
+	background: #b32d2e;
+	border-color: #b32d2e;
+}
+
+@media ( max-width: 782px ) {
+	.tourdates-admin__form-col {
+		position: static;
+		max-width: none;
+	}
+}

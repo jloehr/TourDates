@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tourdates/gigs",
+	"version": "1.0.0",
+	"title": "Tour Dates",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "Display your band's next gig or a list of upcoming gigs.",
+	"keywords": [ "tour", "gig", "concert", "band", "dates" ],
+	"textdomain": "tourdates",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"mode": {
+			"type": "string",
+			"default": "next"
+		},
+		"count": {
+			"type": "number",
+			"default": 5
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "tourdates"
+}

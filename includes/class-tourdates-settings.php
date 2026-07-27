@@ -1,0 +1,278 @@
+<?php
+/**
+ * Plugin settings page.
+ *
+ * @package TourDates
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Class TourDates_Settings
+ *
+ * Registers a settings submenu under the Tour Dates post type and
+ * exposes typed accessors for the stored options.
+ */
+class TourDates_Settings {
+
+	/**
+	 * Option name storing all settings.
+	 */
+	const OPTION = 'tourdates_settings';
+
+	/**
+	 * Settings group / page slug.
+	 */
+	const GROUP = 'tourdates_settings_group';
+
+	/**
+	 * Constructor. Registers hooks.
+	 */
+	public function __construct() {
+		add_action( 'admin_menu', array( $this, 'add_menu' ) );
+		add_action( 'admin_init', array( $this, 'register_settings' ) );
+	}
+
+	/**
+	 * Default settings values.
+	 *
+	 * @return array
+	 */
+	public static function defaults() {
+		return array(
+			'date_format'   => get_option( 'date_format', 'F j, Y' ),
+			'default_mode'  => 'next',
+			'list_count'    => 5,
+			'empty_message' => __( 'No upcoming gigs right now. Check back soon!', 'tourdates' ),
+			'accent_color'  => '#e63946',
+		);
+	}
+
+	/**
+	 * Retrieve merged settings.
+	 *
+	 * @return array
+	 */
+	public static function get() {
+		$saved = get_option( self::OPTION, array() );
+		if ( ! is_array( $saved ) ) {
+			$saved = array();
+		}
+		return wp_parse_args( $saved, self::defaults() );
+	}
+
+	/**
+	 * Retrieve a single setting value.
+	 *
+	 * @param string $key Setting key.
+	 * @return mixed
+	 */
+	public static function value( $key ) {
+		$settings = self::get();
+		return isset( $settings[ $key ] ) ? $settings[ $key ] : null;
+	}
+
+	/**
+	 * Register the settings submenu page.
+	 */
+	public function add_menu() {
+		add_submenu_page(
+			'tourdates',
+			__( 'Tour Dates Settings', 'tourdates' ),
+			__( 'Settings', 'tourdates' ),
+			'manage_options',
+			'tourdates-settings',
+			array( $this, 'render_page' )
+		);
+	}
+
+	/**
+	 * Register settings, section and fields.
+	 */
+	public function register_settings() {
+		register_setting(
+			self::GROUP,
+			self::OPTION,
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( $this, 'sanitize' ),
+				'default'           => self::defaults(),
+			)
+		);
+
+		add_settings_section(
+			'tourdates_main',
+			__( 'Display Settings', 'tourdates' ),
+			'__return_false',
+			'tourdates-settings'
+		);
+
+		add_settings_field(
+			'default_mode',
+			__( 'Default display mode', 'tourdates' ),
+			array( $this, 'field_default_mode' ),
+			'tourdates-settings',
+			'tourdates_main'
+		);
+
+		add_settings_field(
+			'list_count',
+			__( 'Number of gigs in list mode', 'tourdates' ),
+			array( $this, 'field_list_count' ),
+			'tourdates-settings',
+			'tourdates_main'
+		);
+
+		add_settings_field(
+			'date_format',
+			__( 'Date format', 'tourdates' ),
+			array( $this, 'field_date_format' ),
+			'tourdates-settings',
+			'tourdates_main'
+		);
+
+		add_settings_field(
+			'empty_message',
+			__( 'No-gigs message', 'tourdates' ),
+			array( $this, 'field_empty_message' ),
+			'tourdates-settings',
+			'tourdates_main'
+		);
+
+		add_settings_field(
+			'accent_color',
+			__( 'Accent color', 'tourdates' ),
+			array( $this, 'field_accent_color' ),
+			'tourdates-settings',
+			'tourdates_main'
+		);
+	}
+
+	/**
+	 * Sanitize submitted settings.
+	 *
+	 * @param array $input Raw input.
+	 * @return array
+	 */
+	public function sanitize( $input ) {
+		$defaults = self::defaults();
+		$output   = array();
+
+		$mode                   = isset( $input['default_mode'] ) ? sanitize_key( $input['default_mode'] ) : 'next';
+		$output['default_mode'] = in_array( $mode, array( 'next', 'list' ), true ) ? $mode : 'next';
+
+		$count                = isset( $input['list_count'] ) ? absint( $input['list_count'] ) : $defaults['list_count'];
+		$output['list_count'] = max( 1, min( 50, $count ) );
+
+		$output['date_format'] = isset( $input['date_format'] ) && '' !== trim( $input['date_format'] )
+			? sanitize_text_field( $input['date_format'] )
+			: $defaults['date_format'];
+
+		$output['empty_message'] = isset( $input['empty_message'] )
+			? sanitize_text_field( $input['empty_message'] )
+			: $defaults['empty_message'];
+
+		$color = isset( $input['accent_color'] ) ? sanitize_hex_color( $input['accent_color'] ) : '';
+		$output['accent_color'] = $color ? $color : $defaults['accent_color'];
+
+		return $output;
+	}
+
+	/**
+	 * Render the settings page wrapper.
+	 */
+	public function render_page() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		?>
+		<div class="wrap">
+			<h1><?php esc_html_e( 'Tour Dates Settings', 'tourdates' ); ?></h1>
+
+			<div class="td-settings-help card" style="max-width:100%;padding:1em 1.5em;margin-top:1em;">
+				<h2><?php esc_html_e( 'How to display your gigs', 'tourdates' ); ?></h2>
+				<p><?php esc_html_e( 'Use the shortcode below in any post, page, or widget:', 'tourdates' ); ?></p>
+				<p>
+					<code>[tourdates]</code> &mdash; <?php esc_html_e( 'shows the next gig.', 'tourdates' ); ?><br />
+					<code>[tourdates mode="list" count="5"]</code> &mdash; <?php esc_html_e( 'shows a list of upcoming gigs.', 'tourdates' ); ?>
+				</p>
+				<p><?php esc_html_e( 'Or add the "Tour Dates" block in the block editor.', 'tourdates' ); ?></p>
+			</div>
+
+			<form action="options.php" method="post">
+				<?php
+				settings_fields( self::GROUP );
+				do_settings_sections( 'tourdates-settings' );
+				submit_button();
+				?>
+			</form>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Field: default mode.
+	 */
+	public function field_default_mode() {
+		$value = self::value( 'default_mode' );
+		?>
+		<select name="<?php echo esc_attr( self::OPTION ); ?>[default_mode]">
+			<option value="next" <?php selected( $value, 'next' ); ?>><?php esc_html_e( 'Next gig only', 'tourdates' ); ?></option>
+			<option value="list" <?php selected( $value, 'list' ); ?>><?php esc_html_e( 'List of upcoming gigs', 'tourdates' ); ?></option>
+		</select>
+		<p class="description"><?php esc_html_e( 'Used when the shortcode or block does not specify a mode.', 'tourdates' ); ?></p>
+		<?php
+	}
+
+	/**
+	 * Field: list count.
+	 */
+	public function field_list_count() {
+		$value = self::value( 'list_count' );
+		?>
+		<input type="number" min="1" max="50" name="<?php echo esc_attr( self::OPTION ); ?>[list_count]" value="<?php echo esc_attr( $value ); ?>" />
+		<?php
+	}
+
+	/**
+	 * Field: date format.
+	 */
+	public function field_date_format() {
+		$value = self::value( 'date_format' );
+		?>
+		<input type="text" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[date_format]" value="<?php echo esc_attr( $value ); ?>" />
+		<p class="description">
+			<?php
+			printf(
+				/* translators: %s: example formatted date. */
+				esc_html__( 'PHP date format. Preview: %s', 'tourdates' ),
+				'<strong>' . esc_html( date_i18n( $value ) ) . '</strong>'
+			);
+			?>
+		</p>
+		<?php
+	}
+
+	/**
+	 * Field: empty message.
+	 */
+	public function field_empty_message() {
+		$value = self::value( 'empty_message' );
+		?>
+		<input type="text" class="large-text" name="<?php echo esc_attr( self::OPTION ); ?>[empty_message]" value="<?php echo esc_attr( $value ); ?>" />
+		<?php
+	}
+
+	/**
+	 * Field: accent color.
+	 */
+	public function field_accent_color() {
+		$value = self::value( 'accent_color' );
+		?>
+		<input type="color" name="<?php echo esc_attr( self::OPTION ); ?>[accent_color]" value="<?php echo esc_attr( $value ); ?>" />
+		<p class="description"><?php esc_html_e( 'Used for the accent (buttons, highlights) on the frontend component.', 'tourdates' ); ?></p>
+		<?php
+	}
+}

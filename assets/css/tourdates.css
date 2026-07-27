@@ -1,0 +1,218 @@
+/**
+ * TourDates frontend styles.
+ * Customizable via CSS variables (override --td-* in your theme).
+ */
+.tourdates {
+	--td-accent: #e63946;
+	--td-bg: #ffffff;
+	--td-surface: #f7f7f9;
+	--td-text: #1a1a1a;
+	--td-muted: #6b7280;
+	--td-border: #e5e7eb;
+	--td-radius: 12px;
+	--td-badge-bg: var(--td-accent);
+	--td-badge-text: #ffffff;
+	--td-gap: 1rem;
+
+	color: var(--td-text);
+	font-family: inherit;
+	line-height: 1.5;
+	box-sizing: border-box;
+}
+
+.tourdates *,
+.tourdates *::before,
+.tourdates *::after {
+	box-sizing: border-box;
+}
+
+/* Empty state */
+.tourdates--empty .tourdates__empty {
+	margin: 0;
+	padding: 1rem 1.25rem;
+	background: var(--td-surface);
+	border: 1px dashed var(--td-border);
+	border-radius: var(--td-radius);
+	color: var(--td-muted);
+	text-align: center;
+}
+
+/* Gig card */
+.tourdates__gig {
+	display: flex;
+	align-items: stretch;
+	gap: var(--td-gap);
+	padding: 1rem;
+	background: var(--td-bg);
+	border: 1px solid var(--td-border);
+	border-radius: var(--td-radius);
+}
+
+.tourdates__gig--featured {
+	box-shadow: 0 6px 20px rgba( 0, 0, 0, 0.06 );
+}
+
+/* Date badge */
+.tourdates__date-badge {
+	flex: 0 0 auto;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-width: 68px;
+	padding: 0.5rem 0.75rem;
+	background: var(--td-badge-bg);
+	color: var(--td-badge-text);
+	border-radius: calc( var(--td-radius) - 4px );
+	text-align: center;
+	line-height: 1.1;
+}
+
+.tourdates__day {
+	font-size: 1.75rem;
+	font-weight: 700;
+}
+
+.tourdates__month {
+	font-size: 0.8rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+.tourdates__year {
+	font-size: 0.7rem;
+	opacity: 0.85;
+}
+
+/* Body */
+.tourdates__body {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	min-width: 0;
+}
+
+.tourdates__label {
+	display: inline-block;
+	align-self: flex-start;
+	font-size: 0.7rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--td-accent);
+}
+
+.tourdates__title {
+	margin: 0;
+	font-size: 1.25rem;
+	line-height: 1.25;
+}
+
+.tourdates__meta {
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 0.9rem;
+	color: var(--td-muted);
+	font-size: 0.9rem;
+}
+
+.tourdates__meta-item {
+	display: inline-flex;
+	align-items: center;
+}
+
+.tourdates__meta-date::before {
+	content: "\1F4C5";
+	margin-right: 0.35rem;
+}
+
+.tourdates__meta-time::before {
+	content: "\1F552";
+	margin-right: 0.35rem;
+}
+
+.tourdates__meta-location::before {
+	content: "\1F4CD";
+	margin-right: 0.35rem;
+}
+
+.tourdates__desc {
+	margin-top: 0.25rem;
+	color: var(--td-text);
+}
+
+.tourdates__desc p {
+	margin: 0 0 0.5rem;
+}
+
+/* Button */
+.tourdates__button {
+	display: inline-block;
+	align-self: flex-start;
+	margin-top: 0.5rem;
+	padding: 0.55rem 1.1rem;
+	background: var(--td-accent);
+	color: var(--td-badge-text);
+	border-radius: 999px;
+	font-weight: 600;
+	text-decoration: none;
+	transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.tourdates__button:hover,
+.tourdates__button:focus {
+	filter: brightness( 0.92 );
+	transform: translateY( -1px );
+	color: var(--td-badge-text);
+}
+
+.tourdates__button--small {
+	margin-top: 0;
+	padding: 0.4rem 0.85rem;
+	font-size: 0.85rem;
+}
+
+/* List */
+.tourdates__items {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.tourdates__item {
+	margin: 0;
+}
+
+.tourdates--list .tourdates__gig {
+	align-items: center;
+}
+
+.tourdates--list .tourdates__date-badge {
+	min-width: 58px;
+}
+
+.tourdates--list .tourdates__day {
+	font-size: 1.4rem;
+}
+
+.tourdates__action {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+}
+
+/* Small screens */
+@media ( max-width: 480px ) {
+	.tourdates__gig {
+		flex-wrap: wrap;
+	}
+
+	.tourdates__action {
+		flex-basis: 100%;
+	}
+}

@@ -1,0 +1,48 @@
+=== TourDates ===
+Contributors: tourdates
+Tags: tour, gigs, concerts, band, events, shortcode, block
+Requires at least: 5.8
+Tested up to: 6.5
+Requires PHP: 7.4
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Add, display, and manage your band's tour dates. Show the next gig or a list of upcoming gigs via a shortcode or block. Past gigs move to history automatically.
+
+== Description ==
+
+TourDates lets a band manage their gigs from the WordPress admin and embed them anywhere on the site.
+
+* Manage gigs from a native "Tour Dates" admin menu (add / edit / delete).
+* Each gig has a date (required), optional time, event name, optional location/venue, ticket URL, and description.
+* Display the next gig by default, or a list of upcoming gigs.
+* Past gigs are automatically hidden on the frontend and kept in an admin "Past" history view.
+* Embed via the `[tourdates]` shortcode or the "Tour Dates" block.
+* Styled out of the box and fully customizable via CSS variables and an accent-color setting.
+
+== Usage ==
+
+Shortcode:
+
+* `[tourdates]` — shows the next upcoming gig.
+* `[tourdates mode="list" count="5"]` — shows a list of the next 5 upcoming gigs.
+
+Block:
+
+* Add the "Tour Dates" block in the editor and choose the display mode in the block settings.
+
+Settings:
+
+* Tour Dates → Settings lets you configure the default mode, list length, date format, empty-state message, and accent color.
+
+== Customization ==
+
+Override the CSS variables on the `.tourdates` container in your theme, for example:
+
+`.tourdates { --td-accent: #0a7cff; --td-radius: 8px; }`
+
+== Changelog ==
+
+= 1.0.0 =
+* Initial release.
