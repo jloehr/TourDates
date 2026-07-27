@@ -45,6 +45,7 @@ class TourDates_Settings {
 			'date_format'         => get_option( 'date_format', 'F j, Y' ),
 			'default_mode'        => 'next',
 			'list_count'          => 5,
+			'past_months'         => 12,
 			'empty_message'       => __( 'No upcoming gigs right now. Check back soon!', 'tourdates' ),
 			'accent_color'        => '#e63946',
 			'show_next_gig_label' => true,
@@ -129,6 +130,14 @@ class TourDates_Settings {
 			'list_count',
 			__( 'Number of gigs in list mode', 'tourdates' ),
 			array( $this, 'field_list_count' ),
+			'tourdates-settings',
+			'tourdates_main'
+		);
+
+		add_settings_field(
+			'past_months',
+			__( 'Past gigs range (months)', 'tourdates' ),
+			array( $this, 'field_past_months' ),
 			'tourdates-settings',
 			'tourdates_main'
 		);
@@ -245,6 +254,9 @@ class TourDates_Settings {
 		$count                = isset( $input['list_count'] ) ? absint( $input['list_count'] ) : $defaults['list_count'];
 		$output['list_count'] = max( 1, min( 50, $count ) );
 
+		$months                = isset( $input['past_months'] ) ? absint( $input['past_months'] ) : $defaults['past_months'];
+		$output['past_months'] = min( 600, $months );
+
 		$output['date_format'] = isset( $input['date_format'] ) && '' !== trim( $input['date_format'] )
 			? sanitize_text_field( $input['date_format'] )
 			: $defaults['date_format'];
@@ -344,6 +356,17 @@ class TourDates_Settings {
 		$value = self::value( 'list_count' );
 		?>
 		<input type="number" min="1" max="50" name="<?php echo esc_attr( self::OPTION ); ?>[list_count]" value="<?php echo esc_attr( $value ); ?>" />
+		<?php
+	}
+
+	/**
+	 * Field: past gigs range in months.
+	 */
+	public function field_past_months() {
+		$value = self::value( 'past_months' );
+		?>
+		<input type="number" min="0" max="600" name="<?php echo esc_attr( self::OPTION ); ?>[past_months]" value="<?php echo esc_attr( $value ); ?>" />
+		<p class="description"><?php esc_html_e( 'How far back to show gigs in the past-gigs expander, in months. Use 0 for no limit. Example: 12 = last year.', 'tourdates' ); ?></p>
 		<?php
 	}
 

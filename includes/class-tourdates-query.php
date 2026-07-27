@@ -87,15 +87,18 @@ class TourDates_Query {
 	/**
 	 * Retrieve past gigs (date before today), most recent first.
 	 *
-	 * @param int $limit Maximum number of gigs. Use -1 for all.
+	 * @param int    $limit Maximum number of gigs. Use -1 for all.
+	 * @param string $since Optional lower-bound date (YYYY-MM-DD); gigs older
+	 *                      than this are excluded. Empty string means no bound.
 	 * @return WP_Post[]
 	 */
-	public static function get_past( $limit = -1 ) {
+	public static function get_past( $limit = -1, $since = '' ) {
 		$args = self::base_args();
 
-		$args['order']           = 'DESC';
-		$args['posts_per_page']  = (int) $limit;
-		$args['meta_query']      = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+		$args['order']          = 'DESC';
+		$args['posts_per_page'] = (int) $limit;
+
+		$meta_query = array(
 			array(
 				'key'     => self::META_DATE,
 				'value'   => self::today(),
@@ -103,6 +106,18 @@ class TourDates_Query {
 				'type'    => 'DATE',
 			),
 		);
+
+		if ( ! empty( $since ) ) {
+			$meta_query['relation'] = 'AND';
+			$meta_query[]           = array(
+				'key'     => self::META_DATE,
+				'value'   => $since,
+				'compare' => '>=',
+				'type'    => 'DATE',
+			);
+		}
+
+		$args['meta_query'] = $meta_query; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 
 		return get_posts( $args );
 	}

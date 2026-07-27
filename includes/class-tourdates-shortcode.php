@@ -105,7 +105,12 @@ class TourDates_Shortcode {
 
 		// Optional past-gigs expander (applies to both modes).
 		if ( $show_past ) {
-			$gigs = TourDates_Query::get_past();
+			$months = (int) TourDates_Settings::value( 'past_months' );
+			$since  = $months > 0
+				? gmdate( 'Y-m-d', strtotime( '-' . $months . ' months', strtotime( TourDates_Query::today() ) ) )
+				: '';
+
+			$gigs = TourDates_Query::get_past( -1, $since );
 			if ( ! empty( $gigs ) ) {
 				include TOURDATES_DIR . 'templates/gig-past-expander.php';
 			}
