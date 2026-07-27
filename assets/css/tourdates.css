@@ -1,14 +1,28 @@
 /**
  * TourDates frontend styles.
- * Customizable via CSS variables (override --td-* in your theme).
+ * Colors inherit from the active theme (text/background) and are derived from
+ * the inherited text color, so the component blends with light or dark themes.
+ * Only the accent color is configurable. Override any --td-* var in your theme.
  */
-.tourdates {
+
+/* Accent default lives on :root so the setting-injected :root value wins. */
+:root {
 	--td-accent: #e63946;
-	--td-bg: #ffffff;
-	--td-surface: #f7f7f9;
-	--td-text: #1a1a1a;
-	--td-muted: #6b7280;
-	--td-border: #e5e7eb;
+}
+
+.tourdates {
+	/* Follow the theme's text and background colors. */
+	--td-text: inherit;
+	--td-bg: transparent;
+
+	/* Derived from the inherited text color (with fallbacks for old browsers). */
+	--td-surface: rgba( 128, 128, 128, 0.08 );
+	--td-surface: color-mix( in srgb, currentColor 6%, transparent );
+	--td-muted: rgba( 128, 128, 128, 0.85 );
+	--td-muted: color-mix( in srgb, currentColor 62%, transparent );
+	--td-border: rgba( 128, 128, 128, 0.28 );
+	--td-border: color-mix( in srgb, currentColor 20%, transparent );
+
 	--td-radius: 12px;
 	--td-badge-bg: var(--td-accent);
 	--td-badge-text: #ffffff;
