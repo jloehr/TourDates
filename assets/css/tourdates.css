@@ -316,26 +316,39 @@
 	}
 
 	/*
-	 * Keep the date badge and the event info on the same row no matter how
-	 * much optional data (time / location) is present. Using flex-basis 0
-	 * lets the body shrink and wrap its text internally instead of dropping
-	 * onto a separate line from the date badge.
+	 * Keep the date badge and the event info on the same top row no matter how
+	 * much optional data (time / location) is present. Using flex-basis 0 lets
+	 * the body shrink and wrap its text internally instead of dropping onto a
+	 * separate line from the date badge.
 	 */
 	.tourdates__body {
 		flex: 1 1 0;
 	}
 
-	/* Ticket button always occupies its own full-width row for a consistent look. */
+	/*
+	 * The ticket action drops to its own full-width row below the event info
+	 * and becomes a large, full-width button with its text label. This gives a
+	 * consistent, easy-to-tap target across both the featured card and list
+	 * rows on mobile.
+	 */
 	.tourdates__action {
 		flex-basis: 100%;
+		margin-top: 0.5rem;
 	}
 
-	.tourdates__gig--featured .tourdates__action {
-		margin-top: 0.25rem;
+	.tourdates__action .tourdates__button {
+		width: 100%;
+		text-align: center;
 	}
 
 	.tourdates__gig--featured .tourdates__button {
 		width: 100%;
 		text-align: center;
+	}
+
+	/* Match the small list button padding to the full-size button for a bigger tap target. */
+	.tourdates--list .tourdates__button--small {
+		padding: 0.6rem 1.1rem;
+		font-size: 0.9rem;
 	}
 }

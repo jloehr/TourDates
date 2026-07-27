@@ -53,9 +53,10 @@ $td_current_year = null;
 					</p>
 				</div>
 				<?php if ( empty( $td_hide_tickets ) && $td_ticket ) : ?>
+					<?php $td_tickets_label = TourDates_Settings::value( 'tickets_label_list' ); ?>
 					<div class="tourdates__action">
 						<a class="tourdates__button tourdates__button--small" href="<?php echo esc_url( $td_ticket ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php echo esc_html( TourDates_Settings::value( 'tickets_label_list' ) ); ?>
+							<?php echo esc_html( $td_tickets_label ); ?>
 						</a>
 					</div>
 				<?php endif; ?>
