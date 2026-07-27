@@ -206,6 +206,11 @@
 	align-items: center;
 }
 
+.tourdates__action .tourdates__button {
+	margin-top: 0;
+	align-self: center;
+}
+
 /* Expander (next gig -> upcoming list) */
 .tourdates__expander {
 	margin-top: 0.75rem;

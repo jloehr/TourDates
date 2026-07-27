@@ -47,12 +47,14 @@ $td_desc     = get_the_content( null, false, $gig );
 			<?php if ( $td_desc ) : ?>
 				<div class="tourdates__desc"><?php echo wp_kses_post( wpautop( $td_desc ) ); ?></div>
 			<?php endif; ?>
-			<?php if ( $td_ticket ) : ?>
+		</div>
+		<?php if ( $td_ticket ) : ?>
+			<div class="tourdates__action">
 				<a class="tourdates__button" href="<?php echo esc_url( $td_ticket ); ?>" target="_blank" rel="noopener noreferrer">
 					<?php echo esc_html( TourDates_Settings::value( 'tickets_label' ) ); ?>
 				</a>
-			<?php endif; ?>
-		</div>
+			</div>
+		<?php endif; ?>
 	</article>
 
 	<?php
