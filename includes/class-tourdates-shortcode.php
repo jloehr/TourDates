@@ -114,7 +114,11 @@ class TourDates_Shortcode {
 				? gmdate( 'Y-m-d', strtotime( '-' . $months . ' months', strtotime( TourDates_Query::today() ) ) )
 				: '';
 
-			$gigs = TourDates_Query::get_past( -1, $since );
+			// When there is no date lower bound, cap the query to avoid loading
+			// an unbounded number of past gigs.
+			$past_limit = ( '' === $since ) ? 100 : -1;
+
+			$gigs = TourDates_Query::get_past( $past_limit, $since );
 			if ( ! empty( $gigs ) ) {
 				include TOURDATES_DIR . 'templates/gig-past-expander.php';
 			}
@@ -146,7 +150,11 @@ class TourDates_Shortcode {
 			return '';
 		}
 		$format = TourDates_Settings::value( 'date_format' );
-		return date_i18n( $format, strtotime( $date ) );
+		$dt     = DateTimeImmutable::createFromFormat( 'Y-m-d H:i:s', $date . ' 00:00:00', wp_timezone() );
+		if ( ! $dt ) {
+			return '';
+		}
+		return wp_date( $format, $dt->getTimestamp() );
 	}
 
 	/**
@@ -160,6 +168,10 @@ class TourDates_Shortcode {
 			return '';
 		}
 		$format = get_option( 'time_format', 'g:i a' );
-		return date_i18n( $format, strtotime( $time ) );
+		$dt     = DateTimeImmutable::createFromFormat( '!H:i', $time, wp_timezone() );
+		if ( ! $dt ) {
+			return '';
+		}
+		return wp_date( $format, $dt->getTimestamp() );
 	}
 }

@@ -42,7 +42,7 @@ class TourDates_Assets {
 		);
 
 		$accent = TourDates_Settings::value( 'accent_color' );
-		$inline = sprintf( ':root{--td-accent:%s;}', esc_attr( $accent ) );
+		$inline = sprintf( '.tourdates{--td-accent:%s;}', esc_attr( $accent ) );
 		wp_add_inline_style( 'tourdates', $inline );
 
 		// Ensure styles load in the block editor preview.

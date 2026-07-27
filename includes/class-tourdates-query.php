@@ -52,12 +52,9 @@ class TourDates_Query {
 	 */
 	private static function base_args() {
 		return array(
-			'post_type'      => TOURDATES_POST_TYPE,
-			'post_status'    => 'publish',
-			'meta_key'       => self::META_DATE, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-			'orderby'        => 'meta_value',
-			'meta_type'      => 'DATE',
-			'no_found_rows'  => true,
+			'post_type'     => TOURDATES_POST_TYPE,
+			'post_status'   => 'publish',
+			'no_found_rows' => true,
 		);
 	}
 
@@ -70,15 +67,18 @@ class TourDates_Query {
 	public static function get_upcoming( $limit = -1 ) {
 		$args = self::base_args();
 
-		$args['order']           = 'ASC';
-		$args['posts_per_page']  = (int) $limit;
-		$args['meta_query']      = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
-			array(
+		$args['posts_per_page'] = (int) $limit;
+		$args['meta_query']     = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+			'td_date' => array(
 				'key'     => self::META_DATE,
 				'value'   => self::today(),
 				'compare' => '>=',
 				'type'    => 'DATE',
 			),
+		);
+		$args['orderby'] = array(
+			'td_date' => 'ASC',
+			'ID'      => 'ASC',
 		);
 
 		return get_posts( $args );
@@ -95,11 +95,10 @@ class TourDates_Query {
 	public static function get_past( $limit = -1, $since = '' ) {
 		$args = self::base_args();
 
-		$args['order']          = 'DESC';
 		$args['posts_per_page'] = (int) $limit;
 
 		$meta_query = array(
-			array(
+			'td_date' => array(
 				'key'     => self::META_DATE,
 				'value'   => self::today(),
 				'compare' => '<',
@@ -109,7 +108,7 @@ class TourDates_Query {
 
 		if ( ! empty( $since ) ) {
 			$meta_query['relation'] = 'AND';
-			$meta_query[]           = array(
+			$meta_query['td_since'] = array(
 				'key'     => self::META_DATE,
 				'value'   => $since,
 				'compare' => '>=',
@@ -118,6 +117,10 @@ class TourDates_Query {
 		}
 
 		$args['meta_query'] = $meta_query; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+		$args['orderby']    = array(
+			'td_date' => 'DESC',
+			'ID'      => 'DESC',
+		);
 
 		return get_posts( $args );
 	}

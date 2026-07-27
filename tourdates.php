@@ -4,7 +4,7 @@
  * Plugin URI:        https://example.com/tourdates
  * Description:        Add, display, and manage your band's tour dates. Show the next gig or a list of upcoming gigs via a shortcode or Gutenberg block. Past gigs move to an admin history automatically.
  * Version:           1.0.0
- * Requires at least: 5.8
+ * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            TourDates
  * License:           GPL-2.0-or-later

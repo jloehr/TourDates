@@ -97,23 +97,23 @@
 						el( ToggleControl, {
 							key: 'expandShowAll',
 							label: __( 'Show all upcoming gigs in expander', 'tourdates' ),
-							checked: !! attributes.showAll,
+							checked: !! attributes.expandShowAll,
 							onChange: function ( value ) {
-								setAttributes( { showAll: value } );
+								setAttributes( { expandShowAll: value } );
 							},
 						} )
 					);
 
-					if ( ! attributes.showAll ) {
+					if ( ! attributes.expandShowAll ) {
 						controls.push(
 							el( RangeControl, {
-								key: 'count',
+								key: 'expandCount',
 								label: __( 'Max gigs in expander', 'tourdates' ),
-								value: attributes.count,
+								value: attributes.expandCount,
 								min: 1,
 								max: 50,
 								onChange: function ( value ) {
-									setAttributes( { count: value } );
+									setAttributes( { expandCount: value } );
 								},
 							} )
 						);

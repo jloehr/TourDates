@@ -27,7 +27,7 @@ $td_current_year = null;
 		$td_year = $td_date ? date_i18n( 'Y', strtotime( $td_date ) ) : '';
 		if ( $td_year && $td_year !== $td_current_year ) {
 			$td_current_year = $td_year;
-			echo '<li class="tourdates__year-header" role="presentation">' . esc_html( $td_year ) . '</li>';
+			echo '<li class="tourdates__year-header">' . esc_html( $td_year ) . '</li>';
 		}
 		?>
 		<li class="tourdates__item">

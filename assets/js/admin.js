@@ -10,9 +10,9 @@
 			? window.tourDatesAdmin.confirmDelete
 			: 'Delete this gig?';
 
-		var links = document.querySelectorAll( '.tourdates-delete' );
-		links.forEach( function ( link ) {
-			link.addEventListener( 'click', function ( event ) {
+		var forms = document.querySelectorAll( '.tourdates-delete-form' );
+		forms.forEach( function ( form ) {
+			form.addEventListener( 'submit', function ( event ) {
 				if ( ! window.confirm( message ) ) {
 					event.preventDefault();
 				}

@@ -26,6 +26,14 @@
 			"type": "boolean",
 			"default": true
 		},
+		"expandShowAll": {
+			"type": "boolean",
+			"default": false
+		},
+		"expandCount": {
+			"type": "number",
+			"default": 5
+		},
 		"showNextGigLabel": {
 			"type": "boolean",
 			"default": true

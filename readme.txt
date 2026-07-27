@@ -1,8 +1,8 @@
 === TourDates ===
 Contributors: tourdates
 Tags: tour, gigs, concerts, band, events, shortcode, block
-Requires at least: 5.8
-Tested up to: 6.5
+Requires at least: 6.3
+Tested up to: 6.7
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
@@ -27,10 +27,15 @@ Shortcode:
 
 * `[tourdates]` — shows the next upcoming gig.
 * `[tourdates mode="list" count="5"]` — shows a list of the next 5 upcoming gigs.
+* `[tourdates mode="list" count="all"]` — shows all upcoming gigs.
+* `[tourdates past="yes"]` — adds an expander with past gigs below the component.
+* `[tourdates label="no"]` — hides the small "Next Gig" label above the featured gig.
 
 Block:
 
 * Add the "Tour Dates" block in the editor and choose the display mode in the block settings.
+* In "Next gig" mode you can toggle the "Next Gig" label, allow expanding into the upcoming list (with its own count / show-all controls), and show a past-gigs expander.
+* In "List" mode you can set the number of gigs or show all, and optionally show a past-gigs expander.
 
 Settings:
 

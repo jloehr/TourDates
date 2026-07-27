@@ -140,7 +140,7 @@ class TourDates_Admin {
 	 * Handle a delete request.
 	 */
 	public function handle_delete() {
-		$gig_id = isset( $_GET['gig'] ) ? absint( $_GET['gig'] ) : 0;
+		$gig_id = isset( $_POST['gig'] ) ? absint( $_POST['gig'] ) : 0;
 
 		check_admin_referer( 'tourdates_delete_gig_' . $gig_id );
 
@@ -338,10 +338,6 @@ class TourDates_Admin {
 							$g_location = get_post_meta( $gig->ID, TourDates_Query::META_LOCATION, true );
 
 							$edit_url   = $this->page_url( array( 'action' => 'edit', 'gig' => $gig->ID ) );
-							$delete_url = wp_nonce_url(
-								admin_url( 'admin-post.php?action=tourdates_delete&gig=' . $gig->ID ),
-								'tourdates_delete_gig_' . $gig->ID
-							);
 							?>
 							<tr>
 								<td>
@@ -356,7 +352,12 @@ class TourDates_Admin {
 								<td><?php echo $g_location ? esc_html( $g_location ) : '<span aria-hidden="true">&mdash;</span>'; ?></td>
 								<td class="tourdates-table__actions">
 									<a class="button button-small" href="<?php echo esc_url( $edit_url ); ?>"><?php esc_html_e( 'Edit', 'tourdates' ); ?></a>
-									<a class="button button-small button-link-delete tourdates-delete" href="<?php echo esc_url( $delete_url ); ?>"><?php esc_html_e( 'Delete', 'tourdates' ); ?></a>
+									<form class="tourdates-delete-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+										<input type="hidden" name="action" value="tourdates_delete" />
+										<input type="hidden" name="gig" value="<?php echo esc_attr( $gig->ID ); ?>" />
+										<?php wp_nonce_field( 'tourdates_delete_gig_' . $gig->ID ); ?>
+										<button type="submit" class="button button-small button-link-delete tourdates-delete"><?php esc_html_e( 'Delete', 'tourdates' ); ?></button>
+									</form>
 								</td>
 							</tr>
 						<?php endforeach; ?>

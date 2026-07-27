@@ -97,6 +97,11 @@
 	text-align: right;
 }
 
+.tourdates-delete-form {
+	display: inline;
+	margin: 0;
+}
+
 .tourdates-time {
 	color: #787c82;
 	font-size: 0.9em;
