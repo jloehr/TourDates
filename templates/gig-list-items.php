@@ -24,7 +24,7 @@ $td_current_year = null;
 		$td_location = get_post_meta( $td_id, TourDates_Query::META_LOCATION, true );
 		$td_ticket   = get_post_meta( $td_id, TourDates_Query::META_TICKET, true );
 
-		$td_year = $td_date ? date_i18n( 'Y', strtotime( $td_date ) ) : '';
+		$td_year = $td_date ? TourDates_Shortcode::format_date_parts( $td_date, 'Y' ) : '';
 		if ( $td_year && $td_year !== $td_current_year ) {
 			$td_current_year = $td_year;
 			echo '<li class="tourdates__year-header">' . esc_html( $td_year ) . '</li>';
@@ -34,8 +34,8 @@ $td_current_year = null;
 			<article class="tourdates__gig">
 				<div class="tourdates__date-badge">
 					<?php if ( $td_date ) : ?>
-						<span class="tourdates__day"><?php echo esc_html( date_i18n( 'd', strtotime( $td_date ) ) ); ?></span>
-						<span class="tourdates__month"><?php echo esc_html( date_i18n( 'M', strtotime( $td_date ) ) ); ?></span>
+						<span class="tourdates__day"><?php echo esc_html( TourDates_Shortcode::format_date_parts( $td_date, 'd' ) ); ?></span>
+						<span class="tourdates__month"><?php echo esc_html( TourDates_Shortcode::format_date_parts( $td_date, 'M' ) ); ?></span>
 					<?php endif; ?>
 				</div>
 				<div class="tourdates__body">

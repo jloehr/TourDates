@@ -83,7 +83,6 @@ final class TourDates {
 	private function __construct() {
 		$this->includes();
 		$this->init_components();
-		$this->hooks();
 	}
 
 	/**
@@ -109,20 +108,6 @@ final class TourDates {
 		$this->shortcode = new TourDates_Shortcode();
 		$this->block     = new TourDates_Block();
 		$this->assets    = new TourDates_Assets();
-	}
-
-	/**
-	 * Register global hooks.
-	 */
-	private function hooks() {
-		add_action( 'init', array( $this, 'load_textdomain' ) );
-	}
-
-	/**
-	 * Load the plugin translations.
-	 */
-	public function load_textdomain() {
-		load_plugin_textdomain( 'tourdates', false, dirname( plugin_basename( TOURDATES_FILE ) ) . '/languages' );
 	}
 
 	/**

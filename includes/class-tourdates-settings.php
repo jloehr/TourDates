@@ -379,7 +379,7 @@ class TourDates_Settings {
 			printf(
 				/* translators: %s: example formatted date. */
 				esc_html__( 'PHP date format. Preview: %s', 'tourdates' ),
-				'<strong>' . esc_html( date_i18n( $value ) ) . '</strong>'
+				'<strong>' . esc_html( wp_date( $value ) ) . '</strong>'
 			);
 			?>
 		</p>

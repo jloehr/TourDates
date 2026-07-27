@@ -77,7 +77,7 @@ class TourDates_Shortcode {
 		$show_next_gig_label = isset( $args['label'] ) ? filter_var( $args['label'], FILTER_VALIDATE_BOOLEAN ) : true;
 
 		// Ensure frontend styles are present when the component renders.
-		if ( ! is_admin() ) {
+		if ( ! is_admin() && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 			wp_enqueue_style( 'tourdates' );
 		}
 
@@ -93,7 +93,9 @@ class TourDates_Shortcode {
 				include TOURDATES_DIR . 'templates/gig-list.php';
 			}
 		} else {
-			$upcoming = TourDates_Query::get_upcoming();
+			// Only fetch what the featured gig and (optional) expander need.
+			$limit    = $expand ? ( -1 === $count ? -1 : $count + 1 ) : 1;
+			$upcoming = TourDates_Query::get_upcoming( $limit );
 			if ( empty( $upcoming ) ) {
 				$this->render_empty( $empty_message );
 			} else {
@@ -149,8 +151,22 @@ class TourDates_Shortcode {
 		if ( empty( $date ) ) {
 			return '';
 		}
-		$format = TourDates_Settings::value( 'date_format' );
-		$dt     = DateTimeImmutable::createFromFormat( 'Y-m-d H:i:s', $date . ' 00:00:00', wp_timezone() );
+		return self::format_date_parts( $date, TourDates_Settings::value( 'date_format' ) );
+	}
+
+	/**
+	 * Format a stored gig date (YYYY-MM-DD) with an arbitrary format, in the
+	 * site timezone. Shared by the formatted date line and the date badges.
+	 *
+	 * @param string $date   Stored date (YYYY-MM-DD).
+	 * @param string $format PHP date format.
+	 * @return string
+	 */
+	public static function format_date_parts( $date, $format ) {
+		if ( empty( $date ) ) {
+			return '';
+		}
+		$dt = DateTimeImmutable::createFromFormat( 'Y-m-d H:i:s', $date . ' 00:00:00', wp_timezone() );
 		if ( ! $dt ) {
 			return '';
 		}
