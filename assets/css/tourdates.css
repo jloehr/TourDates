@@ -312,9 +312,30 @@
 @media ( max-width: 480px ) {
 	.tourdates__gig {
 		flex-wrap: wrap;
+		align-items: flex-start;
 	}
 
+	/*
+	 * Keep the date badge and the event info on the same row no matter how
+	 * much optional data (time / location) is present. Using flex-basis 0
+	 * lets the body shrink and wrap its text internally instead of dropping
+	 * onto a separate line from the date badge.
+	 */
+	.tourdates__body {
+		flex: 1 1 0;
+	}
+
+	/* Ticket button always occupies its own full-width row for a consistent look. */
 	.tourdates__action {
 		flex-basis: 100%;
+	}
+
+	.tourdates__gig--featured .tourdates__action {
+		margin-top: 0.25rem;
+	}
+
+	.tourdates__gig--featured .tourdates__button {
+		width: 100%;
+		text-align: center;
 	}
 }
