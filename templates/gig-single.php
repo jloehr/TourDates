@@ -60,8 +60,8 @@ $td_desc     = get_the_content( null, false, $gig );
 	<?php if ( ! empty( $rest ) ) : ?>
 		<details class="tourdates__expander">
 			<summary class="tourdates__expander-summary">
-				<span class="tourdates__expander-more"><?php esc_html_e( 'Show all upcoming dates', 'tourdates' ); ?></span>
-				<span class="tourdates__expander-less"><?php esc_html_e( 'Hide upcoming dates', 'tourdates' ); ?></span>
+				<span class="tourdates__expander-more"><?php echo esc_html( TourDates_Settings::value( 'expander_show_label' ) ); ?></span>
+				<span class="tourdates__expander-less"><?php echo esc_html( TourDates_Settings::value( 'expander_hide_label' ) ); ?></span>
 			</summary>
 			<div class="tourdates tourdates--list tourdates__expander-list">
 				<?php

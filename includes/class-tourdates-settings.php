@@ -42,11 +42,13 @@ class TourDates_Settings {
 	 */
 	public static function defaults() {
 		return array(
-			'date_format'   => get_option( 'date_format', 'F j, Y' ),
-			'default_mode'  => 'next',
-			'list_count'    => 5,
-			'empty_message' => __( 'No upcoming gigs right now. Check back soon!', 'tourdates' ),
-			'accent_color'  => '#e63946',
+			'date_format'         => get_option( 'date_format', 'F j, Y' ),
+			'default_mode'        => 'next',
+			'list_count'          => 5,
+			'empty_message'       => __( 'No upcoming gigs right now. Check back soon!', 'tourdates' ),
+			'accent_color'        => '#e63946',
+			'expander_show_label' => __( 'Show all upcoming dates', 'tourdates' ),
+			'expander_hide_label' => __( 'Hide upcoming dates', 'tourdates' ),
 		);
 	}
 
@@ -148,6 +150,22 @@ class TourDates_Settings {
 			'tourdates-settings',
 			'tourdates_main'
 		);
+
+		add_settings_field(
+			'expander_show_label',
+			__( 'Expander “show” label', 'tourdates' ),
+			array( $this, 'field_expander_show_label' ),
+			'tourdates-settings',
+			'tourdates_main'
+		);
+
+		add_settings_field(
+			'expander_hide_label',
+			__( 'Expander “hide” label', 'tourdates' ),
+			array( $this, 'field_expander_hide_label' ),
+			'tourdates-settings',
+			'tourdates_main'
+		);
 	}
 
 	/**
@@ -176,6 +194,14 @@ class TourDates_Settings {
 
 		$color = isset( $input['accent_color'] ) ? sanitize_hex_color( $input['accent_color'] ) : '';
 		$output['accent_color'] = $color ? $color : $defaults['accent_color'];
+
+		$output['expander_show_label'] = isset( $input['expander_show_label'] ) && '' !== trim( $input['expander_show_label'] )
+			? sanitize_text_field( $input['expander_show_label'] )
+			: $defaults['expander_show_label'];
+
+		$output['expander_hide_label'] = isset( $input['expander_hide_label'] ) && '' !== trim( $input['expander_hide_label'] )
+			? sanitize_text_field( $input['expander_hide_label'] )
+			: $defaults['expander_hide_label'];
 
 		return $output;
 	}
@@ -273,6 +299,28 @@ class TourDates_Settings {
 		?>
 		<input type="color" name="<?php echo esc_attr( self::OPTION ); ?>[accent_color]" value="<?php echo esc_attr( $value ); ?>" />
 		<p class="description"><?php esc_html_e( 'Used for the accent (buttons, highlights) on the frontend component.', 'tourdates' ); ?></p>
+		<?php
+	}
+
+	/**
+	 * Field: expander "show" label.
+	 */
+	public function field_expander_show_label() {
+		$value = self::value( 'expander_show_label' );
+		?>
+		<input type="text" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[expander_show_label]" value="<?php echo esc_attr( $value ); ?>" />
+		<p class="description"><?php esc_html_e( 'Text on the toggle that expands the next gig into the upcoming list (e.g. "Show coming concerts").', 'tourdates' ); ?></p>
+		<?php
+	}
+
+	/**
+	 * Field: expander "hide" label.
+	 */
+	public function field_expander_hide_label() {
+		$value = self::value( 'expander_hide_label' );
+		?>
+		<input type="text" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[expander_hide_label]" value="<?php echo esc_attr( $value ); ?>" />
+		<p class="description"><?php esc_html_e( 'Text shown on the toggle when the upcoming list is expanded.', 'tourdates' ); ?></p>
 		<?php
 	}
 }
