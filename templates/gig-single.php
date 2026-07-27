@@ -29,7 +29,9 @@ $td_desc     = get_the_content( null, false, $gig );
 			<?php endif; ?>
 		</div>
 		<div class="tourdates__body">
-			<span class="tourdates__label"><?php esc_html_e( 'Next Gig', 'tourdates' ); ?></span>
+			<?php if ( TourDates_Settings::value( 'show_next_gig_label' ) ) : ?>
+				<span class="tourdates__label"><?php echo esc_html( TourDates_Settings::value( 'next_gig_label' ) ); ?></span>
+			<?php endif; ?>
 			<h3 class="tourdates__title"><?php echo esc_html( get_the_title( $gig ) ); ?></h3>
 			<p class="tourdates__meta">
 				<?php if ( $td_date ) : ?>
@@ -47,7 +49,7 @@ $td_desc     = get_the_content( null, false, $gig );
 			<?php endif; ?>
 			<?php if ( $td_ticket ) : ?>
 				<a class="tourdates__button" href="<?php echo esc_url( $td_ticket ); ?>" target="_blank" rel="noopener noreferrer">
-					<?php esc_html_e( 'Get Tickets', 'tourdates' ); ?>
+					<?php echo esc_html( TourDates_Settings::value( 'tickets_label' ) ); ?>
 				</a>
 			<?php endif; ?>
 		</div>

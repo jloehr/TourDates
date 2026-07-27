@@ -47,6 +47,10 @@ class TourDates_Settings {
 			'list_count'          => 5,
 			'empty_message'       => __( 'No upcoming gigs right now. Check back soon!', 'tourdates' ),
 			'accent_color'        => '#e63946',
+			'show_next_gig_label' => true,
+			'next_gig_label'      => __( 'Next Gig', 'tourdates' ),
+			'tickets_label'       => __( 'Get Tickets', 'tourdates' ),
+			'tickets_label_list'  => __( 'Tickets', 'tourdates' ),
 			'expander_show_label' => __( 'Show all upcoming dates', 'tourdates' ),
 			'expander_hide_label' => __( 'Hide upcoming dates', 'tourdates' ),
 		);
@@ -136,14 +140,6 @@ class TourDates_Settings {
 		);
 
 		add_settings_field(
-			'empty_message',
-			__( 'No-gigs message', 'tourdates' ),
-			array( $this, 'field_empty_message' ),
-			'tourdates-settings',
-			'tourdates_main'
-		);
-
-		add_settings_field(
 			'accent_color',
 			__( 'Accent color', 'tourdates' ),
 			array( $this, 'field_accent_color' ),
@@ -151,12 +147,52 @@ class TourDates_Settings {
 			'tourdates_main'
 		);
 
+		// Labels & Text section — customizable/translatable frontend strings.
+		add_settings_section(
+			'tourdates_labels',
+			__( 'Labels & Text', 'tourdates' ),
+			array( $this, 'labels_section_intro' ),
+			'tourdates-settings'
+		);
+
+		add_settings_field(
+			'show_next_gig_label',
+			__( '“Next Gig” label', 'tourdates' ),
+			array( $this, 'field_next_gig_label' ),
+			'tourdates-settings',
+			'tourdates_labels'
+		);
+
+		add_settings_field(
+			'tickets_label',
+			__( 'Ticket button (next gig)', 'tourdates' ),
+			array( $this, 'field_tickets_label' ),
+			'tourdates-settings',
+			'tourdates_labels'
+		);
+
+		add_settings_field(
+			'tickets_label_list',
+			__( 'Ticket button (list)', 'tourdates' ),
+			array( $this, 'field_tickets_label_list' ),
+			'tourdates-settings',
+			'tourdates_labels'
+		);
+
+		add_settings_field(
+			'empty_message',
+			__( 'No-gigs message', 'tourdates' ),
+			array( $this, 'field_empty_message' ),
+			'tourdates-settings',
+			'tourdates_labels'
+		);
+
 		add_settings_field(
 			'expander_show_label',
 			__( 'Expander “show” label', 'tourdates' ),
 			array( $this, 'field_expander_show_label' ),
 			'tourdates-settings',
-			'tourdates_main'
+			'tourdates_labels'
 		);
 
 		add_settings_field(
@@ -164,8 +200,15 @@ class TourDates_Settings {
 			__( 'Expander “hide” label', 'tourdates' ),
 			array( $this, 'field_expander_hide_label' ),
 			'tourdates-settings',
-			'tourdates_main'
+			'tourdates_labels'
 		);
+	}
+
+	/**
+	 * Intro text for the Labels & Text section.
+	 */
+	public function labels_section_intro() {
+		echo '<p>' . esc_html__( 'Customize or translate the text shown on the frontend component.', 'tourdates' ) . '</p>';
 	}
 
 	/**
@@ -194,6 +237,20 @@ class TourDates_Settings {
 
 		$color = isset( $input['accent_color'] ) ? sanitize_hex_color( $input['accent_color'] ) : '';
 		$output['accent_color'] = $color ? $color : $defaults['accent_color'];
+
+		$output['show_next_gig_label'] = ! empty( $input['show_next_gig_label'] );
+
+		$output['next_gig_label'] = isset( $input['next_gig_label'] ) && '' !== trim( $input['next_gig_label'] )
+			? sanitize_text_field( $input['next_gig_label'] )
+			: $defaults['next_gig_label'];
+
+		$output['tickets_label'] = isset( $input['tickets_label'] ) && '' !== trim( $input['tickets_label'] )
+			? sanitize_text_field( $input['tickets_label'] )
+			: $defaults['tickets_label'];
+
+		$output['tickets_label_list'] = isset( $input['tickets_label_list'] ) && '' !== trim( $input['tickets_label_list'] )
+			? sanitize_text_field( $input['tickets_label_list'] )
+			: $defaults['tickets_label_list'];
 
 		$output['expander_show_label'] = isset( $input['expander_show_label'] ) && '' !== trim( $input['expander_show_label'] )
 			? sanitize_text_field( $input['expander_show_label'] )
@@ -299,6 +356,46 @@ class TourDates_Settings {
 		?>
 		<input type="color" name="<?php echo esc_attr( self::OPTION ); ?>[accent_color]" value="<?php echo esc_attr( $value ); ?>" />
 		<p class="description"><?php esc_html_e( 'Used for the accent (buttons, highlights) on the frontend component.', 'tourdates' ); ?></p>
+		<?php
+	}
+
+	/**
+	 * Field: "Next Gig" label toggle + text.
+	 */
+	public function field_next_gig_label() {
+		$show = (bool) self::value( 'show_next_gig_label' );
+		$text = self::value( 'next_gig_label' );
+		?>
+		<label>
+			<input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[show_next_gig_label]" value="1" <?php checked( $show ); ?> />
+			<?php esc_html_e( 'Show the label above the next gig', 'tourdates' ); ?>
+		</label>
+		<p>
+			<input type="text" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[next_gig_label]" value="<?php echo esc_attr( $text ); ?>" />
+		</p>
+		<p class="description"><?php esc_html_e( 'Small label displayed above the featured next gig (e.g. "Next Gig").', 'tourdates' ); ?></p>
+		<?php
+	}
+
+	/**
+	 * Field: ticket button label (next gig).
+	 */
+	public function field_tickets_label() {
+		$value = self::value( 'tickets_label' );
+		?>
+		<input type="text" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[tickets_label]" value="<?php echo esc_attr( $value ); ?>" />
+		<p class="description"><?php esc_html_e( 'Text on the ticket button in the next-gig view (e.g. "Get Tickets").', 'tourdates' ); ?></p>
+		<?php
+	}
+
+	/**
+	 * Field: ticket button label (list).
+	 */
+	public function field_tickets_label_list() {
+		$value = self::value( 'tickets_label_list' );
+		?>
+		<input type="text" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[tickets_label_list]" value="<?php echo esc_attr( $value ); ?>" />
+		<p class="description"><?php esc_html_e( 'Text on the ticket button in list rows (e.g. "Tickets").', 'tourdates' ); ?></p>
 		<?php
 	}
 

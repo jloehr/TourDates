@@ -48,7 +48,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<?php if ( $td_ticket ) : ?>
 					<div class="tourdates__action">
 						<a class="tourdates__button tourdates__button--small" href="<?php echo esc_url( $td_ticket ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php esc_html_e( 'Tickets', 'tourdates' ); ?>
+							<?php echo esc_html( TourDates_Settings::value( 'tickets_label_list' ) ); ?>
 						</a>
 					</div>
 				<?php endif; ?>
