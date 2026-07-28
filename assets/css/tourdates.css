@@ -201,6 +201,18 @@
 
 .tourdates__item {
 	margin: 0;
+	list-style: none;
+}
+
+/*
+ * Some themes/plugins re-add list markers on li elements (or via ::marker)
+ * with higher specificity than list-style on the ul. Reset it on the items
+ * themselves and neutralize the marker so bullets never leak through.
+ */
+.tourdates__items > li::marker,
+.tourdates__item::marker,
+.tourdates__year-header::marker {
+	content: "";
 }
 
 /* Year headers in the list */
