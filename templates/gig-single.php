@@ -37,14 +37,11 @@ $show_next_gig_label = isset( $show_next_gig_label ) ? (bool) $show_next_gig_lab
 			<?php endif; ?>
 			<h3 class="tourdates__title"><?php echo esc_html( get_the_title( $gig ) ); ?></h3>
 			<p class="tourdates__meta">
-				<?php if ( $td_date ) : ?>
-					<span class="tourdates__meta-item tourdates__meta-date"><?php echo esc_html( TourDates_Shortcode::format_date( $td_date ) ); ?></span>
+				<?php if ( $td_location ) : ?>
+					<span class="tourdates__meta-item tourdates__meta-location"><?php echo esc_html( $td_location ); ?></span>
 				<?php endif; ?>
 				<?php if ( $td_time ) : ?>
 					<span class="tourdates__meta-item tourdates__meta-time"><?php echo esc_html( TourDates_Shortcode::format_time( $td_time ) ); ?></span>
-				<?php endif; ?>
-				<?php if ( $td_location ) : ?>
-					<span class="tourdates__meta-item tourdates__meta-location"><?php echo esc_html( $td_location ); ?></span>
 				<?php endif; ?>
 			</p>
 			<?php if ( $td_desc ) : ?>
