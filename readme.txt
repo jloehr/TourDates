@@ -1,10 +1,10 @@
 === TourDates ===
-Contributors: tourdates
+Contributors: julianloehr
 Tags: tour, gigs, concerts, band, events
 Requires at least: 6.3
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,6 +48,13 @@ Override the CSS variables on the `.tourdates` container in your theme, for exam
 `.tourdates { --td-accent: #0a7cff; --td-radius: 8px; }`
 
 == Changelog ==
+
+= 1.0.1 =
+* Added four button styles (round or square, filled or transparent) selectable in the settings.
+* Squared the date badges and reworked the description placement.
+* Made more display elements optional and removed the custom date format option.
+* Fixed the button hover jump and the list marker styling.
+* Removed unused code, dead CSS, and duplicate markup; simplified the templates and shortcode.
 
 = 1.0.0 =
 * Initial release.
