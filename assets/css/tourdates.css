@@ -73,6 +73,11 @@
 	gap: var(--td-gap);
 }
 
+/* Featured card: anchor name + meta to the bottom so the body grows upward when the label shows. */
+.tourdates__gig--featured .tourdates__main {
+	align-items: flex-end;
+}
+
 /* Date badge */
 .tourdates__date-badge {
 	flex: 0 0 auto;
@@ -240,6 +245,8 @@
 }
 
 .tourdates--list .tourdates__date-badge {
+	width: 58px;
+	height: 58px;
 	min-width: 58px;
 }
 
