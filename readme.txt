@@ -39,7 +39,7 @@ Block:
 
 Settings:
 
-* Tour Dates → Settings lets you configure the default mode, list length, date format, empty-state message, and accent color.
+* Tour Dates → Settings lets you configure the default mode, list length, empty-state message, and accent color.
 
 == Customization ==
 

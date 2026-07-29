@@ -42,7 +42,6 @@ class TourDates_Settings {
 	 */
 	public static function defaults() {
 		return array(
-			'date_format'         => get_option( 'date_format', 'F j, Y' ),
 			'default_mode'        => 'next',
 			'list_count'          => 5,
 			'past_months'         => 12,
@@ -137,14 +136,6 @@ class TourDates_Settings {
 			'past_months',
 			__( 'Past gigs range (months)', 'tourdates' ),
 			array( $this, 'field_past_months' ),
-			'tourdates-settings',
-			'tourdates_main'
-		);
-
-		add_settings_field(
-			'date_format',
-			__( 'Date format', 'tourdates' ),
-			array( $this, 'field_date_format' ),
 			'tourdates-settings',
 			'tourdates_main'
 		);
@@ -256,10 +247,6 @@ class TourDates_Settings {
 		$months                = isset( $input['past_months'] ) ? absint( $input['past_months'] ) : $defaults['past_months'];
 		$output['past_months'] = min( 600, $months );
 
-		$output['date_format'] = isset( $input['date_format'] ) && '' !== trim( $input['date_format'] )
-			? sanitize_text_field( $input['date_format'] )
-			: $defaults['date_format'];
-
 		$output['empty_message'] = isset( $input['empty_message'] )
 			? sanitize_text_field( $input['empty_message'] )
 			: $defaults['empty_message'];
@@ -364,25 +351,6 @@ class TourDates_Settings {
 		?>
 		<input type="number" min="0" max="600" name="<?php echo esc_attr( self::OPTION ); ?>[past_months]" value="<?php echo esc_attr( $value ); ?>" />
 		<p class="description"><?php esc_html_e( 'How far back to show gigs in the past-gigs expander, in months. Use 0 for no limit. Example: 12 = last year.', 'tourdates' ); ?></p>
-		<?php
-	}
-
-	/**
-	 * Field: date format.
-	 */
-	public function field_date_format() {
-		$value = self::value( 'date_format' );
-		?>
-		<input type="text" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[date_format]" value="<?php echo esc_attr( $value ); ?>" />
-		<p class="description">
-			<?php
-			printf(
-				/* translators: %s: example formatted date. */
-				esc_html__( 'PHP date format. Preview: %s', 'tourdates' ),
-				'<strong>' . esc_html( wp_date( $value ) ) . '</strong>'
-			);
-			?>
-		</p>
 		<?php
 	}
 

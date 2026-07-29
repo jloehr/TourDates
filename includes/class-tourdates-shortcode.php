@@ -142,7 +142,7 @@ class TourDates_Shortcode {
 	}
 
 	/**
-	 * Format a gig date using the configured date format.
+	 * Format a gig date using the site's date format.
 	 *
 	 * @param string $date Stored date (YYYY-MM-DD).
 	 * @return string
@@ -151,7 +151,7 @@ class TourDates_Shortcode {
 		if ( empty( $date ) ) {
 			return '';
 		}
-		return self::format_date_parts( $date, TourDates_Settings::value( 'date_format' ) );
+		return self::format_date_parts( $date, get_option( 'date_format', 'F j, Y' ) );
 	}
 
 	/**
