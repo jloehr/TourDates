@@ -54,8 +54,8 @@
 /* Gig card */
 .tourdates__gig {
 	display: flex;
-	align-items: stretch;
-	gap: var(--td-gap);
+	flex-direction: column;
+	gap: 0.5rem;
 	padding: 1rem;
 	background: var(--td-bg);
 	border: 1px solid var(--td-border);
@@ -64,6 +64,13 @@
 
 .tourdates__gig--featured {
 	box-shadow: 0 6px 20px rgba( 0, 0, 0, 0.06 );
+}
+
+/* Main row: badge | body | action, vertically centered and unaffected by the description. */
+.tourdates__main {
+	display: flex;
+	align-items: center;
+	gap: var(--td-gap);
 }
 
 /* Date badge */
@@ -103,7 +110,6 @@
 	flex: 1 1 auto;
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
 	gap: 0.35rem;
 	min-width: 0;
 }
@@ -153,8 +159,10 @@
 	margin-right: 0.35rem;
 }
 
+/* Description sits below the main row, indented to align with the body. */
 .tourdates__desc {
-	margin-top: 0.25rem;
+	margin: 0;
+	padding-left: calc( 68px + var(--td-gap) );
 	color: var(--td-text);
 }
 
@@ -231,12 +239,12 @@
 	margin-top: 0;
 }
 
-.tourdates--list .tourdates__gig {
-	align-items: center;
-}
-
 .tourdates--list .tourdates__date-badge {
 	min-width: 58px;
+}
+
+.tourdates--list .tourdates__desc {
+	padding-left: calc( 58px + var(--td-gap) );
 }
 
 .tourdates--list .tourdates__day {
@@ -322,7 +330,7 @@
 
 /* Small screens */
 @media ( max-width: 480px ) {
-	.tourdates__gig {
+	.tourdates__main {
 		flex-wrap: wrap;
 		align-items: flex-start;
 	}
@@ -362,5 +370,16 @@
 	.tourdates--list .tourdates__button--small {
 		padding: 0.6rem 1.1rem;
 		font-size: 0.9rem;
+	}
+
+	/* Screen estate is scarce: show the description under the button, truncated. */
+	.tourdates__desc,
+	.tourdates--list .tourdates__desc {
+		padding-left: 0;
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
 	}
 }

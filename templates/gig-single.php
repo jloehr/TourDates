@@ -24,36 +24,38 @@ $show_next_gig_label = isset( $show_next_gig_label ) ? (bool) $show_next_gig_lab
 ?>
 <div class="tourdates tourdates--next">
 	<article class="tourdates__gig tourdates__gig--featured">
-		<div class="tourdates__date-badge">
-			<?php if ( $td_date ) : ?>
-				<span class="tourdates__day"><?php echo esc_html( TourDates_Shortcode::format_date_parts( $td_date, 'd' ) ); ?></span>
-				<span class="tourdates__month"><?php echo esc_html( TourDates_Shortcode::format_date_parts( $td_date, 'M' ) ); ?></span>
-				<span class="tourdates__year"><?php echo esc_html( TourDates_Shortcode::format_date_parts( $td_date, 'Y' ) ); ?></span>
-			<?php endif; ?>
-		</div>
-		<div class="tourdates__body">
-			<?php if ( $show_next_gig_label ) : ?>
-				<span class="tourdates__label"><?php echo esc_html( TourDates_Settings::value( 'next_gig_label' ) ); ?></span>
-			<?php endif; ?>
-			<h3 class="tourdates__title"><?php echo esc_html( get_the_title( $gig ) ); ?></h3>
-			<p class="tourdates__meta">
-				<?php if ( $td_location ) : ?>
-					<span class="tourdates__meta-item tourdates__meta-location"><?php echo esc_html( $td_location ); ?></span>
+		<div class="tourdates__main">
+			<div class="tourdates__date-badge">
+				<?php if ( $td_date ) : ?>
+					<span class="tourdates__day"><?php echo esc_html( TourDates_Shortcode::format_date_parts( $td_date, 'd' ) ); ?></span>
+					<span class="tourdates__month"><?php echo esc_html( TourDates_Shortcode::format_date_parts( $td_date, 'M' ) ); ?></span>
+					<span class="tourdates__year"><?php echo esc_html( TourDates_Shortcode::format_date_parts( $td_date, 'Y' ) ); ?></span>
 				<?php endif; ?>
-				<?php if ( $td_time ) : ?>
-					<span class="tourdates__meta-item tourdates__meta-time"><?php echo esc_html( TourDates_Shortcode::format_time( $td_time ) ); ?></span>
-				<?php endif; ?>
-			</p>
-			<?php if ( $td_desc ) : ?>
-				<div class="tourdates__desc"><?php echo wp_kses_post( wpautop( $td_desc ) ); ?></div>
-			<?php endif; ?>
-		</div>
-		<?php if ( $td_ticket ) : ?>
-			<div class="tourdates__action">
-				<a class="tourdates__button" href="<?php echo esc_url( $td_ticket ); ?>" target="_blank" rel="noopener noreferrer">
-					<?php echo esc_html( TourDates_Settings::value( 'tickets_label' ) ); ?>
-				</a>
 			</div>
+			<div class="tourdates__body">
+				<?php if ( $show_next_gig_label ) : ?>
+					<span class="tourdates__label"><?php echo esc_html( TourDates_Settings::value( 'next_gig_label' ) ); ?></span>
+				<?php endif; ?>
+				<h3 class="tourdates__title"><?php echo esc_html( get_the_title( $gig ) ); ?></h3>
+				<p class="tourdates__meta">
+					<?php if ( $td_location ) : ?>
+						<span class="tourdates__meta-item tourdates__meta-location"><?php echo esc_html( $td_location ); ?></span>
+					<?php endif; ?>
+					<?php if ( $td_time ) : ?>
+						<span class="tourdates__meta-item tourdates__meta-time"><?php echo esc_html( TourDates_Shortcode::format_time( $td_time ) ); ?></span>
+					<?php endif; ?>
+				</p>
+			</div>
+			<?php if ( $td_ticket ) : ?>
+				<div class="tourdates__action">
+					<a class="tourdates__button" href="<?php echo esc_url( $td_ticket ); ?>" target="_blank" rel="noopener noreferrer">
+						<?php echo esc_html( TourDates_Settings::value( 'tickets_label' ) ); ?>
+					</a>
+				</div>
+			<?php endif; ?>
+		</div>
+		<?php if ( $td_desc ) : ?>
+			<div class="tourdates__desc"><?php echo wp_kses_post( wpautop( $td_desc ) ); ?></div>
 		<?php endif; ?>
 	</article>
 
