@@ -142,6 +142,28 @@ class TourDates_Shortcode {
 	}
 
 	/**
+	 * Build the CSS class list for a ticket button, honoring the button-style setting.
+	 *
+	 * @param string $modifier Optional extra modifier class (e.g. the small variant).
+	 * @return string
+	 */
+	public static function button_class( $modifier = '' ) {
+		$classes = array( 'tourdates__button' );
+		if ( '' !== $modifier ) {
+			$classes[] = $modifier;
+		}
+
+		$style = TourDates_Settings::value( 'button_style' );
+		$shape = ( is_string( $style ) && 0 === strpos( $style, 'square' ) ) ? 'square' : 'round';
+		$fill  = ( is_string( $style ) && false !== strpos( $style, 'transparent' ) ) ? 'transparent' : 'filled';
+
+		$classes[] = 'tourdates__button--' . $shape;
+		$classes[] = 'tourdates__button--' . $fill;
+
+		return implode( ' ', $classes );
+	}
+
+	/**
 	 * Format a gig date using the site's date format.
 	 *
 	 * @param string $date Stored date (YYYY-MM-DD).

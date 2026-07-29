@@ -181,19 +181,49 @@
 	align-self: flex-start;
 	margin-top: 0.5rem;
 	padding: 0.55rem 1.1rem;
-	background: var(--td-accent);
-	color: var(--td-badge-text);
-	border-radius: 999px;
 	font-weight: 600;
 	text-decoration: none;
-	transition: filter 0.15s ease, transform 0.15s ease;
+	border: 1px solid var(--td-accent);
+	transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 
 .tourdates__button:hover,
 .tourdates__button:focus {
-	filter: brightness( 0.92 );
 	transform: translateY( -1px );
+}
+
+/* Shape */
+.tourdates__button--round {
+	border-radius: 999px;
+}
+
+.tourdates__button--square {
+	border-radius: 0;
+}
+
+/* Filled: accent background with the badge text color. */
+.tourdates__button--filled {
+	background: var(--td-accent);
 	color: var(--td-badge-text);
+}
+
+.tourdates__button--filled:hover,
+.tourdates__button--filled:focus {
+	background: color-mix( in srgb, var(--td-accent) 80%, transparent );
+	border-color: color-mix( in srgb, var(--td-accent) 80%, transparent );
+	color: var(--td-badge-text);
+}
+
+/* Transparent: accent border and text on a see-through background. */
+.tourdates__button--transparent {
+	background: transparent;
+	color: var(--td-accent);
+}
+
+.tourdates__button--transparent:hover,
+.tourdates__button--transparent:focus {
+	color: color-mix( in srgb, var(--td-accent) 80%, transparent );
+	border-color: color-mix( in srgb, var(--td-accent) 80%, transparent );
 }
 
 .tourdates__button--small {

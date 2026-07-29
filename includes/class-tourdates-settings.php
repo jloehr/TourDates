@@ -47,6 +47,7 @@ class TourDates_Settings {
 			'past_months'         => 12,
 			'empty_message'       => __( 'No upcoming gigs right now. Check back soon!', 'tourdates' ),
 			'accent_color'        => '#e63946',
+			'button_style'        => 'round_filled',
 			'next_gig_label'      => __( 'Next Gig', 'tourdates' ),
 			'tickets_label'       => __( 'Get Tickets', 'tourdates' ),
 			'tickets_label_list'  => __( 'Tickets', 'tourdates' ),
@@ -144,6 +145,14 @@ class TourDates_Settings {
 			'accent_color',
 			__( 'Accent color', 'tourdates' ),
 			array( $this, 'field_accent_color' ),
+			'tourdates-settings',
+			'tourdates_main'
+		);
+
+		add_settings_field(
+			'button_style',
+			__( 'Ticket button style', 'tourdates' ),
+			array( $this, 'field_button_style' ),
 			'tourdates-settings',
 			'tourdates_main'
 		);
@@ -253,6 +262,9 @@ class TourDates_Settings {
 
 		$color = isset( $input['accent_color'] ) ? sanitize_hex_color( $input['accent_color'] ) : '';
 		$output['accent_color'] = $color ? $color : $defaults['accent_color'];
+
+		$style                  = isset( $input['button_style'] ) ? sanitize_key( $input['button_style'] ) : 'round_filled';
+		$output['button_style'] = in_array( $style, array( 'round_filled', 'round_transparent', 'square_filled', 'square_transparent' ), true ) ? $style : 'round_filled';
 
 		$output['next_gig_label'] = isset( $input['next_gig_label'] ) && '' !== trim( $input['next_gig_label'] )
 			? sanitize_text_field( $input['next_gig_label'] )
@@ -372,6 +384,22 @@ class TourDates_Settings {
 		?>
 		<input type="color" name="<?php echo esc_attr( self::OPTION ); ?>[accent_color]" value="<?php echo esc_attr( $value ); ?>" />
 		<p class="description"><?php esc_html_e( 'Used for the accent (buttons, highlights) on the frontend component.', 'tourdates' ); ?></p>
+		<?php
+	}
+
+	/**
+	 * Field: ticket button style.
+	 */
+	public function field_button_style() {
+		$value = self::value( 'button_style' );
+		?>
+		<select name="<?php echo esc_attr( self::OPTION ); ?>[button_style]">
+			<option value="round_filled" <?php selected( $value, 'round_filled' ); ?>><?php esc_html_e( 'Round (filled)', 'tourdates' ); ?></option>
+			<option value="round_transparent" <?php selected( $value, 'round_transparent' ); ?>><?php esc_html_e( 'Round (transparent)', 'tourdates' ); ?></option>
+			<option value="square_filled" <?php selected( $value, 'square_filled' ); ?>><?php esc_html_e( 'Square (filled)', 'tourdates' ); ?></option>
+			<option value="square_transparent" <?php selected( $value, 'square_transparent' ); ?>><?php esc_html_e( 'Square (transparent)', 'tourdates' ); ?></option>
+		</select>
+		<p class="description"><?php esc_html_e( 'Filled uses the accent color background; transparent uses an accent-colored border and text. Round is a pill, square has straight corners.', 'tourdates' ); ?></p>
 		<?php
 	}
 
