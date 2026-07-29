@@ -184,12 +184,7 @@
 	font-weight: 600;
 	text-decoration: none;
 	border: 1px solid var(--td-accent);
-	transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-}
-
-.tourdates__button:hover,
-.tourdates__button:focus {
-	transform: translateY( -1px );
+	transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 /* Shape */
