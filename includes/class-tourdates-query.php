@@ -124,28 +124,4 @@ class TourDates_Query {
 
 		return get_posts( $args );
 	}
-
-	/**
-	 * Retrieve the single next upcoming gig.
-	 *
-	 * @return WP_Post|null
-	 */
-	public static function get_next() {
-		$gigs = self::get_upcoming( 1 );
-		return ! empty( $gigs ) ? $gigs[0] : null;
-	}
-
-	/**
-	 * Whether a gig is in the past.
-	 *
-	 * @param int $post_id Gig post ID.
-	 * @return bool
-	 */
-	public static function is_past( $post_id ) {
-		$date = get_post_meta( $post_id, self::META_DATE, true );
-		if ( empty( $date ) ) {
-			return false;
-		}
-		return $date < self::today();
-	}
 }

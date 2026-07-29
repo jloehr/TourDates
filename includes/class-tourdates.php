@@ -120,15 +120,6 @@ final class TourDates {
 	}
 
 	/**
-	 * Settings component accessor.
-	 *
-	 * @return TourDates_Settings
-	 */
-	public function settings() {
-		return $this->settings;
-	}
-
-	/**
 	 * Shortcode component accessor.
 	 *
 	 * @return TourDates_Shortcode

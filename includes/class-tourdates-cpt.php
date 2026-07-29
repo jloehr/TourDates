@@ -44,7 +44,7 @@ class TourDates_CPT {
 			'show_in_rest'        => false,
 			'has_archive'         => false,
 			'exclude_from_search' => true,
-			'supports'            => array( 'title', 'editor' ),
+			'supports'            => array( 'title' ),
 			'capability_type'     => 'post',
 		);
 

@@ -64,17 +64,11 @@ $show_next_gig_label = isset( $show_next_gig_label ) ? (bool) $show_next_gig_lab
 	$rest = isset( $rest ) ? $rest : array();
 	?>
 	<?php if ( ! empty( $rest ) ) : ?>
-		<details class="tourdates__expander">
-			<summary class="tourdates__expander-summary">
-				<span class="tourdates__expander-more"><?php echo esc_html( TourDates_Settings::value( 'expander_show_label' ) ); ?></span>
-				<span class="tourdates__expander-less"><?php echo esc_html( TourDates_Settings::value( 'expander_hide_label' ) ); ?></span>
-			</summary>
-			<div class="tourdates tourdates--list tourdates__expander-list">
-				<?php
-				$gigs = $rest;
-				include TOURDATES_DIR . 'templates/gig-list-items.php';
-				?>
-			</div>
-		</details>
+		<?php
+		$gigs       = $rest;
+		$more_label = TourDates_Settings::value( 'expander_show_label' );
+		$less_label = TourDates_Settings::value( 'expander_hide_label' );
+		include TOURDATES_DIR . 'templates/expander.php';
+		?>
 	<?php endif; ?>
 </div>

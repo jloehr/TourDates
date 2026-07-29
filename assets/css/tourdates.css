@@ -149,11 +149,6 @@
 	align-items: center;
 }
 
-.tourdates__meta-date::before {
-	content: "\1F4C5";
-	margin-right: 0.35rem;
-}
-
 .tourdates__meta-time::before {
 	content: "\1F552";
 	margin-right: 0.35rem;

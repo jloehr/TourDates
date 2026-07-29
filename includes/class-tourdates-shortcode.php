@@ -41,15 +41,7 @@ class TourDates_Shortcode {
 
 		$atts = shortcode_atts( $defaults, $atts, 'tourdates' );
 
-		return $this->render(
-			array(
-				'mode'   => $atts['mode'],
-				'count'  => $atts['count'],
-				'expand' => $atts['expand'],
-				'past'   => $atts['past'],
-				'label'  => $atts['label'],
-			)
-		);
+		return $this->render( $atts );
 	}
 
 	/**
